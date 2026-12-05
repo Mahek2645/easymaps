@@ -106,3 +106,29 @@ export interface AnalyticsSummary {
   total_events: number;
   event_counts: Record<string, number>;
 }
+
+export interface AssistantMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface AssistantAction {
+  type: "select_place" | "set_mode" | "open_nearby";
+  label: string;
+  place?: PlaceResult | null;
+  travel_mode?: TravelMode | null;
+  category?: string | null;
+}
+
+export interface AssistantSource {
+  title: string;
+  url: string;
+}
+
+export interface AssistantResponse {
+  reply: string;
+  mode: "llm" | "knowledge_tools";
+  provider: string;
+  sources: AssistantSource[];
+  actions: AssistantAction[];
+}

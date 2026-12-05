@@ -238,3 +238,25 @@ def test_analytics_records_real_events_only(client: TestClient):
     assert summary.status_code == 200
     assert summary.json()["total_events"] >= 1
     assert summary.json()["event_counts"]["onboarding_completed"] >= 1
+
+
+def test_assistant_math_and_navigation_tools(client: TestClient):
+    math_res = client.post(
+        "/api/v1/assistant/chat",
+        json={"message": "25 * 48 + 120", "language_code": "en"},
+    )
+    assert math_res.status_code == 200
+    assert "1320" in math_res.json()["reply"]
+
+    nav_res = client.post(
+        "/api/v1/assistant/chat",
+        json={
+            "message": "nearest hospital",
+            "language_code": "en",
+            "user_lat": 19.0178,
+            "user_lng": 72.8478,
+        },
+    )
+    assert nav_res.status_code == 200
+    assert "Hospital" in nav_res.json()["reply"]
+    assert len(nav_res.json()["actions"]) >= 1

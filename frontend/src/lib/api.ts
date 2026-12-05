@@ -1,5 +1,7 @@
 import {
   AnalyticsSummary,
+  AssistantMessage,
+  AssistantResponse,
   NavigationSession,
   PlaceResult,
   RecentSearch,
@@ -229,4 +231,19 @@ export const api = {
     ),
 
   getAnalyticsSummary: () => request<AnalyticsSummary>("/analytics/summary"),
+
+  askAssistant: (payload: {
+    message: string;
+    history: AssistantMessage[];
+    language_code: string;
+    user_lat?: number;
+    user_lng?: number;
+    destination_name?: string;
+    destination_lat?: number;
+    destination_lng?: number;
+  }) =>
+    request<AssistantResponse>("/assistant/chat", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 };

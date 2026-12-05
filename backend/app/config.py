@@ -26,6 +26,12 @@ class Settings(BaseSettings):
     FIREBASE_CREDENTIALS_PATH: str = ""
     FIREBASE_PROJECT_ID: str = ""
 
+    AI_GATEWAY_API_KEY: str = ""
+    GEMINI_API_KEY: str = ""
+    GOOGLE_GENERATIVE_AI_API_KEY: str = ""
+    OPENAI_API_KEY: str = ""
+    GROQ_API_KEY: str = ""
+
     RATE_LIMIT_PER_MINUTE: int = 120
 
     @property

@@ -226,3 +226,40 @@ class AnalyticsEventCreate(BaseModel):
 class AnalyticsSummaryOut(BaseModel):
     total_events: int
     event_counts: dict[str, int]
+
+
+class AssistantMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=4000)
+
+
+class AssistantRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+    history: list[AssistantMessage] = Field(default_factory=list)
+    language_code: str = Field(default="en", max_length=16)
+    user_lat: Optional[float] = Field(default=None, ge=-90, le=90)
+    user_lng: Optional[float] = Field(default=None, ge=-180, le=180)
+    destination_name: Optional[str] = Field(default=None, max_length=255)
+    destination_lat: Optional[float] = Field(default=None, ge=-90, le=90)
+    destination_lng: Optional[float] = Field(default=None, ge=-180, le=180)
+
+
+class AssistantAction(BaseModel):
+    type: Literal["select_place", "set_mode", "open_nearby"]
+    label: str
+    place: Optional[PlaceResult] = None
+    travel_mode: Optional[str] = None
+    category: Optional[str] = None
+
+
+class AssistantSource(BaseModel):
+    title: str
+    url: str = ""
+
+
+class AssistantResponse(BaseModel):
+    reply: str
+    mode: Literal["llm", "knowledge_tools"]
+    provider: str
+    sources: list[AssistantSource] = Field(default_factory=list)
+    actions: list[AssistantAction] = Field(default_factory=list)

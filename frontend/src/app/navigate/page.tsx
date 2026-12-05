@@ -7,6 +7,7 @@ import {
   AlertTriangle,
   Bookmark,
   BookmarkCheck,
+  Bot,
   Car,
   CheckCircle2,
   ChevronDown,
@@ -38,6 +39,7 @@ import { useEasyMaps } from "@/context/EasyMapsContext";
 import { Navbar } from "@/components/Navbar";
 import { MapCanvas } from "@/components/MapCanvas";
 import { VoiceSearchOverlay } from "@/components/VoiceSearchOverlay";
+import { AiAssistantDrawer } from "@/components/AiAssistantDrawer";
 import { api, ApiError } from "@/lib/api";
 import {
   distanceToPolylineMeters,
@@ -115,6 +117,7 @@ function NavigateWorkspaceInner() {
   const [exitConfirmOpen, setExitConfirmOpen] = useState(false);
   const [voiceMuted, setVoiceMuted] = useState(!prefs.voice_enabled);
   const [mobileSheetExpanded, setMobileSheetExpanded] = useState(true);
+  const [aiOpen, setAiOpen] = useState(false);
 
   // Sync voiceMuted with user preference and pre-warm browser TTS voices
   useEffect(() => {
@@ -1481,12 +1484,40 @@ function NavigateWorkspaceInner() {
           </div>
         )}
 
+        {!navActive && (
+          <button
+            type="button"
+            onClick={() => setAiOpen(true)}
+            className="em-touch-target em-focus-ring absolute start-3 top-3 z-20 inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold text-white shadow-lg md:bottom-6 md:end-4 md:start-auto md:top-auto"
+            style={{
+              backgroundColor: "var(--em-primary)",
+              borderColor: "var(--em-border)",
+            }}
+            aria-label="Ask EasyMaps AI"
+          >
+            <Bot className="h-5 w-5" />
+            <span>Ask AI</span>
+          </button>
+        )}
+
         <VoiceSearchOverlay
           open={voiceOpen}
           onClose={() => setVoiceOpen(false)}
           onConfirmQuery={(voiceQuery) => {
             setQuery(voiceQuery);
             executeSearch(voiceQuery);
+          }}
+        />
+
+        <AiAssistantDrawer
+          open={aiOpen}
+          onClose={() => setAiOpen(false)}
+          userLat={userLocation?.lat}
+          userLng={userLocation?.lng}
+          destination={selectedDestination}
+          onSelectPlaceAction={(place, mode) => {
+            if (mode) setTravelMode(mode);
+            handleSelectPlace(place);
           }}
         />
       </main>

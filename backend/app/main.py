@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 
 from app.config import get_settings
 from app.database import SessionLocal, init_db
-from app.routers import analytics, auth, languages, navigation, places, preferences, routes, saved_places
+from app.routers import analytics, assistant, auth, languages, navigation, places, preferences, routes, saved_places
 from app.seed_languages import seed_supported_languages
 
 logging.basicConfig(
@@ -92,3 +92,4 @@ app.include_router(routes.router, prefix=API_PREFIX)
 app.include_router(saved_places.router, prefix=API_PREFIX)
 app.include_router(navigation.router, prefix=API_PREFIX)
 app.include_router(analytics.router, prefix=API_PREFIX)
+app.include_router(assistant.router, prefix=API_PREFIX)

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   Accessibility,
   Bookmark,
+  Bot,
   Clock,
   Compass,
   Globe,
@@ -18,12 +19,14 @@ import { getLanguageMeta } from "@/i18n";
 import { useEasyMaps } from "@/context/EasyMapsContext";
 import { EasyMapsLogo } from "./Logo";
 import { LanguageSelectorModal } from "./LanguageSelectorModal";
+import { AiAssistantDrawer } from "./AiAssistantDrawer";
 
 export function Navbar() {
   const pathname = usePathname();
   const { prefs, updatePrefs, t, user } = useEasyMaps();
   const [langModalOpen, setLangModalOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
 
   const langMeta = getLanguageMeta(prefs.language_code);
 
@@ -96,6 +99,21 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setAiOpen(true)}
+              className="em-touch-target em-focus-ring inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold sm:text-sm"
+              style={{
+                borderColor: "var(--em-primary)",
+                backgroundColor: "var(--em-sky)",
+                color: "var(--em-sky-ink)",
+              }}
+              aria-label="Ask AI"
+            >
+              <Bot className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">Ask AI</span>
+            </button>
+
             <button
               type="button"
               onClick={toggleQuickAccessibility}
@@ -192,6 +210,8 @@ export function Navbar() {
         onClose={() => setLangModalOpen(false)}
         mode="ui"
       />
+
+      <AiAssistantDrawer open={aiOpen} onClose={() => setAiOpen(false)} />
     </>
   );
 }
