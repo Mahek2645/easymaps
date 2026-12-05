@@ -25,3 +25,5 @@ frontend/.env*.local
 *.sqlite
 *.sqlite3
 *.log
+
+.vercel

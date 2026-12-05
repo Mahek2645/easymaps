@@ -80,6 +80,7 @@ function NavigateWorkspaceInner() {
   const offRouteStrikesRef = useRef(0);
   const lastSpokenStepRef = useRef<number>(-1);
   const lastRouteKeyRef = useRef<string>("");
+  const focusedQueryRef = useRef<string>("");
 
   // Location & GPS state
   const [userLocation, setUserLocation] = useState<GeoCoordinate | null>(null);
@@ -185,6 +186,7 @@ function NavigateWorkspaceInner() {
         );
         setSearchResults(res.results);
         setFocusedPlace(res.results[0] ?? null);
+        focusedQueryRef.current = trimmed.toLowerCase();
         if (res.results[0]) {
           mapInstanceRef.current?.flyTo({
             center: [res.results[0].longitude, res.results[0].latitude],
@@ -270,17 +272,45 @@ function NavigateWorkspaceInner() {
   }, [selectedDestination, focusedPlace, originPlace, userLocation]);
 
   const fetchNearby = async (category: string) => {
+    setActiveCategory(category);
+    setSearching(true);
+    setErrorBanner(null);
+
+    let resolvedAnchor = nearbyAnchor;
+
+    // If user typed a location in the search box without pressing Enter yet, resolve it first
+    const trimmedQuery = query.trim();
+    if (
+      !selectedDestination &&
+      trimmedQuery.length >= 2 &&
+      (!focusedPlace || focusedQueryRef.current !== trimmedQuery.toLowerCase())
+    ) {
+      try {
+        const searchRes = await api.searchPlaces(trimmedQuery, userLocation?.lat, userLocation?.lng);
+        if (searchRes.results[0]) {
+          const best = searchRes.results[0];
+          setFocusedPlace(best);
+          focusedQueryRef.current = trimmedQuery.toLowerCase();
+          resolvedAnchor = {
+            lat: best.latitude,
+            lng: best.longitude,
+            name: best.name,
+          };
+        }
+      } catch {
+        // Fall back to existing anchor if search lookup fails
+      }
+    }
+
     const mapCenter = mapInstanceRef.current?.getCenter();
-    const refLat = nearbyAnchor?.lat ?? mapCenter?.lat;
-    const refLng = nearbyAnchor?.lng ?? mapCenter?.lng;
+    const refLat = resolvedAnchor?.lat ?? mapCenter?.lat;
+    const refLng = resolvedAnchor?.lng ?? mapCenter?.lng;
     if (refLat === undefined || refLng === undefined) {
+      setSearching(false);
       setErrorBanner(t("errors.locationDenied"));
       return;
     }
 
-    setActiveCategory(category);
-    setSearching(true);
-    setErrorBanner(null);
     try {
       const res = await api.nearbyPlaces(refLat, refLng, category);
       setNearbyResults(res.results);
@@ -355,6 +385,7 @@ function NavigateWorkspaceInner() {
 
   const handleSelectPlace = async (place: PlaceResult) => {
     setSelectedDestination(place);
+    setActiveCategory(null);
     setArrived(false);
     setCurrentStepIdx(0);
     await addRecentSearch(query || place.name, place);
@@ -881,6 +912,17 @@ function NavigateWorkspaceInner() {
               </div>
 
               <button
+                type="submit"
+                disabled={query.trim().length < 2 || searching}
+                className="em-touch-target em-focus-ring flex items-center justify-center rounded-xl border px-3 disabled:opacity-50"
+                style={{ borderColor: "var(--em-border-strong)", backgroundColor: "var(--em-bg-subtle)" }}
+                aria-label={t("map.confirmSearch")}
+                title={t("map.confirmSearch")}
+              >
+                <Search className="h-4 w-4" style={{ color: "var(--em-primary)" }} />
+              </button>
+
+              <button
                 type="button"
                 onClick={() => setVoiceOpen(true)}
                 className="em-touch-target em-focus-ring flex items-center justify-center rounded-xl px-3.5 text-white shadow-sm"
@@ -973,6 +1015,74 @@ function NavigateWorkspaceInner() {
                 })}
               </div>
             </div>
+
+            {/* Search & Nearby Results (shown immediately under pills when searching or browsing a category) */}
+            {searching && (
+              <div className="mt-4 space-y-2">
+                <div className="h-14 animate-pulse rounded-xl" style={{ backgroundColor: "var(--em-bg-muted)" }} />
+                <div className="h-14 animate-pulse rounded-xl" style={{ backgroundColor: "var(--em-bg-muted)" }} />
+                <div className="text-xs" style={{ color: "var(--em-ink-muted)" }}>{t("map.searching")}</div>
+              </div>
+            )}
+
+            {!searching && searchResults.length > 0 && (activeCategory !== null || !selectedDestination) && (
+              <div className="mt-4 space-y-2">
+                {activeCategory && (
+                  <div className="flex items-center justify-between text-xs font-semibold" style={{ color: "var(--em-ink-secondary)" }}>
+                    <span>
+                      {t(`map.categories.${activeCategory}`)} {nearbyAnchor ? `• ${nearbyAnchor.name}` : ""} ({searchResults.length})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveCategory(null);
+                        setSearchResults([]);
+                        setNearbyResults([]);
+                      }}
+                      className="rounded px-1.5 py-0.5 text-[11px] underline"
+                    >
+                      {t("navigation.exit")}
+                    </button>
+                  </div>
+                )}
+                {searchResults.map((place) => (
+                  <button
+                    key={place.place_id}
+                    type="button"
+                    onClick={() => handleSelectPlace(place)}
+                    className="em-touch-target em-focus-ring flex w-full items-start justify-between gap-3 rounded-xl border p-3 text-start transition"
+                    style={{
+                      borderColor:
+                        selectedDestination?.place_id === place.place_id
+                          ? "var(--em-primary)"
+                          : "var(--em-border)",
+                      backgroundColor: "var(--em-bg-subtle)",
+                    }}
+                  >
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "var(--em-primary)" }} />
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold truncate">{place.name}</div>
+                        <div className="text-xs line-clamp-2" style={{ color: "var(--em-ink-muted)" }}>
+                          {place.display_name}
+                        </div>
+                      </div>
+                    </div>
+                    {place.distance_meters != null && (
+                      <span className="shrink-0 text-xs font-semibold" style={{ color: "var(--em-ink-secondary)" }}>
+                        {formatDistance(place.distance_meters, prefs.language_code)}
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {!searching && (query.trim().length >= 2 || activeCategory !== null) && searchResults.length === 0 && !errorBanner && (
+              <div className="mt-4 rounded-xl border p-4 text-center text-sm" style={{ borderColor: "var(--em-border)", color: "var(--em-ink-muted)" }}>
+                {t("map.noResults")}
+              </div>
+            )}
 
             {/* Route Preview Panel when Destination is Selected */}
             {selectedDestination && (
@@ -1134,56 +1244,6 @@ function NavigateWorkspaceInner() {
                     {t("errors.locationDenied")}
                   </div>
                 )}
-              </div>
-            )}
-
-            {/* Search Results */}
-            {searching && (
-              <div className="mt-4 space-y-2">
-                <div className="h-14 animate-pulse rounded-xl" style={{ backgroundColor: "var(--em-bg-muted)" }} />
-                <div className="h-14 animate-pulse rounded-xl" style={{ backgroundColor: "var(--em-bg-muted)" }} />
-                <div className="text-xs" style={{ color: "var(--em-ink-muted)" }}>{t("map.searching")}</div>
-              </div>
-            )}
-
-            {!searching && searchResults.length > 0 && (
-              <div className="mt-4 space-y-2">
-                {searchResults.map((place) => (
-                  <button
-                    key={place.place_id}
-                    type="button"
-                    onClick={() => handleSelectPlace(place)}
-                    className="em-touch-target em-focus-ring flex w-full items-start justify-between gap-3 rounded-xl border p-3 text-start transition"
-                    style={{
-                      borderColor:
-                        selectedDestination?.place_id === place.place_id
-                          ? "var(--em-primary)"
-                          : "var(--em-border)",
-                      backgroundColor: "var(--em-bg-subtle)",
-                    }}
-                  >
-                    <div className="flex items-start gap-2.5 min-w-0">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "var(--em-primary)" }} />
-                      <div className="min-w-0">
-                        <div className="text-sm font-semibold truncate">{place.name}</div>
-                        <div className="text-xs line-clamp-2" style={{ color: "var(--em-ink-muted)" }}>
-                          {place.display_name}
-                        </div>
-                      </div>
-                    </div>
-                    {place.distance_meters != null && (
-                      <span className="shrink-0 text-xs font-semibold" style={{ color: "var(--em-ink-secondary)" }}>
-                        {formatDistance(place.distance_meters, prefs.language_code)}
-                      </span>
-                    )}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {!searching && query.trim().length >= 2 && searchResults.length === 0 && !errorBanner && (
-              <div className="mt-4 rounded-xl border p-4 text-center text-sm" style={{ borderColor: "var(--em-border)", color: "var(--em-ink-muted)" }}>
-                {t("map.noResults")}
               </div>
             )}
 
