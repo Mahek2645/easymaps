@@ -1,0 +1,57 @@
+{
+  "app": { "name": "ਈਜ਼ੀਮੈਪਸ", "tagline": "ਆਪਣਾ ਰਸਤਾ ਲੱਭੋ। ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ।", "skipToContent": "ਮੁੱਖ ਸਮੱਗਰੀ ਤੇ ਜਾਓ" },
+  "nav": { "home": "ਹੋਮ", "navigate": "ਨੈਵੀਗੇਟ", "saved": "ਸੰਭਾਲੇ ਸਥਾਨ", "history": "ਇਤਿਹਾਸ", "settings": "ਸੈਟਿੰਗਾਂ", "onboarding": "ਸੈੱਟਅੱਪ ਗਾਈਡ", "signIn": "ਸਾਈਨ ਇਨ", "signOut": "ਸਾਈਨ ਆਊਟ", "language": "ਭਾਸ਼ਾ" },
+  "landing": {
+    "badge": "ਹਰ ਭਾਰਤੀ ਭਾਸ਼ਾ ਲਈ ਆਵਾਜ਼-ਪਹਿਲੀ ਨੈਵੀਗੇਸ਼ਨ",
+    "heroTitle": "ਭਾਰਤ ਵਿੱਚ ਕਈ ਭਾਸ਼ਾਵਾਂ ਹਨ। ਤੁਹਾਡੀ ਯਾਤਰਾ ਨੂੰ ਸਾਰੀਆਂ ਸਮਝਣੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ।",
+    "heroSubtitle": "ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਬੋਲ ਕੇ ਮੰਜ਼ਿਲ ਦੱਸੋ। ਸਪੱਸ਼ਟ ਮੋੜ-ਦਰ-ਮੋੜ ਨਿਰਦੇਸ਼ ਅਤੇ ਵੱਡੇ ਕਾਰਡ ਪ੍ਰਾਪਤ ਕਰੋ।",
+    "ctaStart": "ਨੈਵੀਗੇਸ਼ਨ ਸ਼ੁਰੂ ਕਰੋ", "ctaExplore": "ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਵੇਖੋ", "ctaOnboarding": "ਪਹਿਲਾਂ ਸੈੱਟਅੱਪ ਕਰੋ",
+    "previewTitle": "ਲਾਈਵ ਨਕਸ਼ਾ ਅਤੇ ਆਵਾਜ਼ ਪ੍ਰੀਵਿਊ", "previewSubtitle": "ਅਸਲੀ OpenStreetMap ਨਕਸ਼ੇ ਨਾਲ ਆਵਾਜ਼ ਖੋਜ",
+    "voiceDemoTitle": "ਆਵਾਜ਼ ਖੋਜ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀ ਹੈ", "voiceDemoHint": "ਉਦਾਹਰਨ ਚੁਣੋ ਜਾਂ ਮਾਈਕ ਦਬਾਓ।",
+    "languagesTitle": "ਅੱਠਵੀਂ ਅਨੁਸੂਚੀ ਦੀਆਂ ਸਾਰੀਆਂ 22 ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ + ਅੰਗਰੇਜ਼ੀ ਲਈ ਬਣਿਆ",
+    "languagesSubtitle": "ਅਸੀਂ ਇੰਟਰਫੇਸ ਅਨੁਵਾਦ ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਆਵਾਜ਼ ਸਹਾਇਤਾ ਨੂੰ ਸਪੱਸ਼ਟ ਤੌਰ ਤੇ ਵੱਖ ਰੱਖਦੇ ਹਾਂ।",
+    "howItWorksTitle": "EasyMaps ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ",
+    "step1Title": "1. ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ", "step1Desc": "23 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਕਦੇ ਵੀ ਬਦਲੋ।",
+    "step2Title": "2. ਬੋਲੋ ਜਾਂ ਸਥਾਨ ਚੁਣੋ", "step2Desc": "ਮੰਜ਼ਿਲ ਬੋਲੋ ਜਾਂ ਨੇੜਲੇ ਸਟੇਸ਼ਨ ਤੇ ਹਸਪਤਾਲ ਚੁਣੋ।",
+    "step3Title": "3. ਸਪੱਸ਼ਟ ਦਿਸ਼ਾਵਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ", "step3Desc": "ਲਾਈਵ GPS ਅਤੇ ਆਟੋਮੈਟਿਕ ਰੀ-ਰੂਟਿੰਗ ਨਾਲ ਯਾਤਰਾ ਕਰੋ।",
+    "accessibilityTitle": "ਸਭ ਲਈ ਆਸਾਨ ਡਿਜ਼ਾਈਨ", "accessibilityDesc": "ਵੱਡਾ ਟੈਕਸਟ, ਹਾਈ ਕੰਟਰਾਸਟ ਅਤੇ ਸਧਾਰਨ ਸਕ੍ਰੀਨ।",
+    "privacyTitle": "ਤੁਹਾਡਾ ਸਥਾਨ ਤੁਹਾਡੇ ਕੰਟਰੋਲ ਵਿੱਚ", "privacyDesc": "GPS ਜਾਂ ਮਾਈਕ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਇਜਾਜ਼ਤ ਮੰਗੀ ਜਾਂਦੀ ਹੈ।"
+  },
+  "onboarding": {
+    "title": "EasyMaps ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ", "stepOf": "ਕਦਮ {current} / {total}", "skip": "ਛੱਡੋ", "back": "ਪਿੱਛੇ", "next": "ਅੱਗੇ ਵਧੋ", "finish": "EasyMaps ਸ਼ੁਰੂ ਕਰੋ",
+    "welcomeTitle": "ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਭਾਰਤ ਘੁੰਮੋ", "welcomeDesc": "ਆਪਣੀ ਭਾਸ਼ਾ ਅਤੇ ਆਵਾਜ਼ ਤਰਜੀਹਾਂ ਸੈੱਟ ਕਰੀਏ।",
+    "langTitle": "ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ ਚੁਣੋ", "langDesc": "ਸਾਰੇ ਬਟਨ ਅਤੇ ਨਿਰਦੇਸ਼ ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ ਹੋਣਗੇ।",
+    "voiceTitle": "ਆਵਾਜ਼ ਮਾਰਗਦਰਸ਼ਨ", "voiceDesc": "ਚੁਣੋ ਕਿ ਤੁਸੀਂ ਆਵਾਜ਼ ਨਿਰਦੇਸ਼ ਚਾਹੁੰਦੇ ਹੋ ਜਾਂ ਨਹੀਂ।",
+    "voiceEnable": "ਆਵਾਜ਼ ਨਿਰਦੇਸ਼ ਅਤੇ ਖੋਜ ਚਾਲੂ ਕਰੋ", "voiceDisable": "ਸਕ੍ਰੀਨ ਤੇ ਪੜ੍ਹਨਾ ਪਸੰਦ ਹੈ",
+    "locationTitle": "ਲੋਕੇਸ਼ਨ ਇਜਾਜ਼ਤ", "locationDesc": "ਤੁਹਾਡਾ ਮੌਜੂਦਾ ਸਥਾਨ ਦਿਖਾਉਣ ਲਈ GPS ਜ਼ਰੂਰੀ ਹੈ।",
+    "locationGrant": "ਲੋਕੇਸ਼ਨ ਇਜਾਜ਼ਤ ਦਿਓ", "locationGranted": "ਇਜਾਜ਼ਤ ਮਿਲ ਗਈ", "locationDenied": "ਇਨਕਾਰ — ਟਾਈਪ ਕਰਕੇ ਖੋਜ ਸਕਦੇ ਹੋ",
+    "micTitle": "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਇਜਾਜ਼ਤ", "micDesc": "ਮਾਈਕ ਕੇਵਲ ਉਦੋਂ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਬੋਲਦੇ ਹੋ।",
+    "micGrant": "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਟੈਸਟ ਕਰੋ", "micGranted": "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਤਿਆਰ ਹੈ", "micDenied": "ਮਾਈਕ ਇਨਕਾਰ",
+    "a11yTitle": "ਆਰਾਮ ਅਤੇ ਪਹੁੰਚਯੋਗਤਾ", "a11yDesc": "ਵੱਡੇ ਅੱਖਰ ਜਾਂ ਹਾਈ ਕੰਟਰਾਸਟ ਚਾਲੂ ਕਰੋ।",
+    "readyTitle": "ਤੁਸੀਂ ਤਿਆਰ ਹੋ", "readyDesc": "ਤੁਹਾਡੀਆਂ ਤਰਜੀਹਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ ਹਨ।"
+  },
+  "map": {
+    "searchPlaceholder": "ਮੰਜ਼ਿਲ, ਸਟੇਸ਼ਨ, ਹਸਪਤਾਲ ਖੋਜੋ...", "originPlaceholder": "ਮੌਜੂਦਾ ਸਥਾਨ", "voiceSearch": "ਆਵਾਜ਼ ਖੋਜ", "listening": "ਸੁਣ ਰਿਹਾ ਹੈ... ਬੋਲੋ",
+    "recognisedPrompt": "ਕੀ ਤੁਸੀਂ ਕਿਹਾ:", "confirmSearch": "ਇਹ ਸਥਾਨ ਖੋਜੋ", "editQuery": "ਸੋਧੋ", "useManualInput": "ਟਾਈਪ ਕਰੋ",
+    "recenter": "ਮੇਰਾ ਸਥਾਨ", "zoomIn": "ਜ਼ੂਮ ਇਨ", "zoomOut": "ਜ਼ੂਮ ਆਊਟ", "nearbyTitle": "ਨੇੜਲੀਆਂ ਸੇਵਾਵਾਂ", "recentTitle": "ਤਾਜ਼ਾ ਖੋਜਾਂ", "savedQuick": "ਸੰਭਾਲੇ ਸਥਾਨ",
+    "noResults": "ਕੋਈ ਸਥਾਨ ਨਹੀਂ ਮਿਲਿਆ।", "searching": "ਅਸਲੀ ਸਥਾਨ ਖੋਜੇ ਜਾ ਰਹੇ ਹਨ...", "selectDestination": "ਰੂਟ ਵੇਖਣ ਲਈ ਮੰਜ਼ਿਲ ਚੁਣੋ",
+    "categories": { "hospital": "ਹਸਪਤਾਲ", "railway": "ਰੇਲਵੇ ਸਟੇਸ਼ਨ", "bus": "ਬੱਸ ਸਟਾਪ", "airport": "ਹਵਾਈ ਅੱਡਾ", "restaurant": "ਰੈਸਟੋਰੈਂਟ", "atm": "ਏਟੀਐਮ", "petrol": "ਪੈਟਰੋਲ ਪੰਪ", "pharmacy": "ਦਵਾਈ ਦੀ ਦੁਕਾਨ" }
+  },
+  "route": {
+    "title": "ਰੂਟ ਪ੍ਰੀਵਿਊ", "calculating": "ਅਸਲੀ ਰੂਟ ਗਿਣਿਆ ਜਾ ਰਿਹਾ ਹੈ...", "compareRoutes": "ਉਪਲਬਧ ਰੂਟ", "routeOption": "ਰੂਟ {index}", "fastest": "ਸਿਫਾਰਸ਼ੀ",
+    "modes": { "driving": "ਡਰਾਈਵਿੰਗ", "walking": "ਪੈਦਲ", "cycling": "ਸਾਈਕਲ" }, "distance": "ਦੂਰੀ", "eta": "ਸਮਾਂ", "arrivalAt": "ਪਹੁੰਚਣ ਦਾ ਸਮਾਂ",
+    "startNavigation": "ਨੈਵੀਗੇਸ਼ਨ ਸ਼ੁਰੂ ਕਰੋ", "changeDestination": "ਮੰਜ਼ਿਲ ਬਦਲੋ", "savePlace": "ਸਥਾਨ ਸੰਭਾਲੋ", "savedPlace": "ਸੰਭਾਲਿਆ"
+  },
+  "navigation": {
+    "liveStatus": "ਲਾਈਵ GPS ਨੈਵੀਗੇਸ਼ਨ", "nextTurn": "ਅਗਲਾ ਮੋੜ", "remaining": "ਬਾਕੀ", "rerouting": "ਰਸਤਾ ਬਦਲਿਆ — ਨਵਾਂ ਰੂਟ ਲੱਭ ਰਿਹਾ ਹੈ...", "rerouteSuccess": "ਰੂਟ ਅਪਡੇਟ ਹੋਇਆ",
+    "arrivedTitle": "ਤੁਸੀਂ ਪਹੁੰਚ ਗਏ!", "arrivedDesc": "ਤੁਸੀਂ {destination} ਪਹੁੰਚ ਗਏ ਹੋ।", "done": "ਯਾਤਰਾ ਪੂਰੀ ਕਰੋ", "exit": "ਬਾਹਰ ਨਿਕਲੋ",
+    "exitConfirmTitle": "ਨੈਵੀਗੇਸ਼ਨ ਬੰਦ ਕਰੀਏ?", "exitConfirmDesc": "ਕੀ ਤੁਸੀਂ ਮਾਰਗਦਰਸ਼ਨ ਬੰਦ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?", "exitConfirmYes": "ਹਾਂ, ਬੰਦ ਕਰੋ", "exitConfirmNo": "ਜਾਰੀ ਰੱਖੋ",
+    "muteVoice": "ਆਵਾਜ਼ ਬੰਦ", "unmuteVoice": "ਆਵਾਜ਼ ਚਾਲੂ", "repeatInstruction": "ਦੁਬਾਰਾ ਸੁਣੋ"
+  },
+  "saved": { "title": "ਸੰਭਾਲੇ ਸਥਾਨ", "subtitle": "ਘਰ, ਕੰਮ ਅਤੇ ਪਸੰਦੀਦਾ ਸਥਾਨ।", "addPlace": "ਨਵਾਂ ਸਥਾਨ ਜੋੜੋ", "home": "ਘਰ", "work": "ਕੰਮ", "favourite": "ਪਸੰਦੀਦਾ", "rename": "ਨਾਮ ਬਦਲੋ", "delete": "ਹਟਾਓ", "navigateTo": "ਇੱਥੇ ਜਾਓ", "empty": "ਕੋਈ ਸਥਾਨ ਨਹੀਂ ਸੰਭਾਲਿਆ।", "signInPrompt": "ਸਿੰਕ ਕਰਨ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ।" },
+  "history": { "title": "ਯਾਤਰਾ ਇਤਿਹਾਸ", "subtitle": "ਤੁਹਾਡੀਆਂ ਪਿਛਲੀਆਂ ਯਾਤਰਾਵਾਂ।", "clearAll": "ਇਤਿਹਾਸ ਸਾਫ਼ ਕਰੋ", "confirmClear": "ਸਾਰਾ ਇਤਿਹਾਸ ਮਿਟਾਉਣਾ ਹੈ?", "empty": "ਕੋਈ ਯਾਤਰਾ ਦਰਜ ਨਹੀਂ।", "distance": "ਦੂਰੀ", "duration": "ਸਮਾਂ", "mode": "ਢੰਗ", "date": "ਮਿਤੀ", "replay": "ਦੁਬਾਰਾ ਜਾਓ" },
+  "settings": { "title": "ਸੈਟਿੰਗਾਂ ਅਤੇ ਪਹੁੰਚਯੋਗਤਾ", "languageSection": "ਭਾਸ਼ਾ", "uiLanguage": "ਇੰਟਰਫੇਸ ਭਾਸ਼ਾ", "voiceSection": "ਆਵਾਜ਼", "voiceLanguage": "ਆਵਾਜ਼ ਭਾਸ਼ਾ", "speechSpeed": "ਗਤੀ", "voiceGuidance": "ਆਵਾਜ਼ ਨਿਰਦੇਸ਼", "a11ySection": "ਪਹੁੰਚਯੋਗਤਾ", "largeText": "ਅੱਖਰ ਦਾ ਆਕਾਰ", "textNormal": "ਆਮ", "textLarge": "ਵੱਡਾ", "textXl": "ਬਹੁਤ ਵੱਡਾ", "highContrast": "ਹਾਈ ਕੰਟਰਾਸਟ", "reducedMotion": "ਘੱਟ ਐਨੀਮੇਸ਼ਨ", "simplifiedMode": "ਸਧਾਰਨ ਸਕ੍ਰੀਨ", "themeSection": "ਥੀਮ", "themeLight": "ਲਾਈਟ", "themeDark": "ਡਾਰਕ", "privacySection": "ਗੋਪਨੀਯਤਾ", "historyConsent": "ਇਤਿਹਾਸ ਸੰਭਾਲੋ", "analyticsConsent": "ਅਗਿਆਤ ਡਾਟਾ ਸਾਂਝਾ ਕਰੋ", "accountSection": "ਖਾਤਾ", "clearHistory": "ਇਤਿਹਾਸ ਮਿਟਾਓ", "signOut": "ਸਾਈਨ ਆਊਟ" },
+  "languages": { "searchPlaceholder": "23 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚੋਂ ਖੋਜੋ...", "uiSupported": "UI ਅਨੁਵਾਦ", "sttAvailable": "ਆਵਾਜ਼ ਇਨਪੁੱਟ ਤਿਆਰ", "sttUnavailable": "ਕੇਵਲ ਟਾਈਪਿੰਗ", "ttsAvailable": "ਆਵਾਜ਼ ਆਉਟਪੁੱਟ ਤਿਆਰ", "ttsUnavailable": "ਕੇਵਲ ਟੈਕਸਟ", "rtlBadge": "RTL ਲੇਆਉਟ" },
+  "errors": { "locationDenied": "ਲੋਕੇਸ਼ਨ ਇਜਾਜ਼ਤ ਨਹੀਂ ਮਿਲੀ।", "gpsUnavailable": "GPS ਸਿਗਨਲ ਉਪਲਬਧ ਨਹੀਂ।", "poorGps": "GPS ਸ਼ੁੱਧਤਾ ਘੱਟ ਹੈ ({meters} ਮੀ)।", "micDenied": "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਇਜਾਜ਼ਤ ਨਹੀਂ ਮਿਲੀ।", "speechUnsupported": "{language} ਲਈ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਆਵਾਜ਼ ਖੋਜ ਉਪਲਬਧ ਨਹੀਂ।", "offline": "ਤੁਸੀਂ ਆਫ਼ਲਾਈਨ ਹੋ।", "apiUnavailable": "ਨਕਸ਼ਾ ਸੇਵਾ ਉਪਲਬਧ ਨਹੀਂ।", "routeFailed": "ਰੂਟ ਨਹੀਂ ਮਿਲ ਸਕਿਆ।", "tabHidden": "GPS ਅੱਪਡੇਟ ਹੋ ਰਿਹਾ ਹੈ...", "sessionExpired": "ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਸਾਈਨ ਇਨ ਕਰੋ।", "retry": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ" },
+  "units": { "m": "ਮੀ", "km": "ਕਿਮੀ", "min": "ਮਿੰਟ", "hr": "ਘੰਟਾ" }
+}

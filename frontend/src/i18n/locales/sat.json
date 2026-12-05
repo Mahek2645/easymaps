@@ -1,0 +1,57 @@
+{
+  "app": { "name": "ᱤᱡᱤᱢᱮᱯᱥ", "tagline": "ᱟᱢᱟᱜ ᱦᱚᱨ ᱧᱟᱢ ᱢᱮ᱾ ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱛᱮ᱾", "skipToContent": "ᱢᱩᱲᱩᱛ ᱥᱟᱛᱟᱢ ᱛᱮ ᱪᱟᱞᱟᱜ ᱢᱮ" },
+  "nav": { "home": "ᱚᱲᱟᱜ", "navigate": "ᱱᱮᱵᱷᱤᱜᱮᱴ", "saved": "ᱥᱟᱧᱪᱟᱣ ᱴᱷᱟᱶ", "history": "ᱱᱟᱜᱟᱢ", "settings": "ᱥᱮᱴᱤᱝ", "onboarding": "ᱥᱮᱴᱟᱯ ᱜᱟᱭᱤᱰ", "signIn": "ᱥᱟᱭᱤᱱ ᱤᱱ", "signOut": "ᱥᱟᱭᱤᱱ ᱟᱣᱩᱴ", "language": "ᱯᱟᱹᱨᱥᱤ" },
+  "landing": {
+    "badge": "ᱡᱚᱛᱚ ᱥᱤᱧᱚᱛᱤᱭᱟᱹ ᱯᱟᱹᱨᱥᱤ ᱞᱟᱹᱜᱤᱫ ᱟᱲᱟᱝ-ᱯᱩᱭᱞᱩ ᱱᱮᱵᱷᱤᱜᱮᱥᱚᱱ",
+    "heroTitle": "ᱥᱤᱧᱚᱛ ᱨᱮ ᱟᱭᱢᱟ ᱯᱟᱹᱨᱥᱤ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱟᱢᱟᱜ ᱥᱟᱸᱜᱷᱟᱨ ᱡᱚᱛᱚ ᱜᱮ ᱵᱩᱡᱷᱟᱹᱣ ᱞᱟᱹᱠᱛᱤᱭᱟ᱾",
+    "heroSubtitle": "ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱛᱮ ᱪᱟᱞᱟᱜ ᱴᱷᱟᱶ ᱞᱟᱹᱭ ᱢᱮ᱾ ᱯᱷᱟᱨᱪᱟ ᱫᱤᱥᱟᱹ ᱟᱨ ᱢᱟᱨᱟᱝ ᱠᱟᱨᱰ ᱧᱟᱢ ᱢᱮ᱾",
+    "ctaStart": "ᱱᱮᱵᱷᱤᱜᱮᱥᱚᱱ ᱮᱛᱚᱦᱚᱵ ᱢᱮ", "ctaExplore": "ᱜᱩᱱ ᱠᱚ ᱧᱮᱞ ᱢᱮ", "ctaOnboarding": "ᱯᱩᱭᱞᱩ ᱥᱮᱴᱟᱯ ᱢᱮ",
+    "previewTitle": "ᱞᱟᱭᱤᱵᱷ ᱢᱮᱯ ᱟᱨ ᱟᱲᱟᱝ ᱧᱮᱞ", "previewSubtitle": "ᱥᱟᱹᱨᱤ OpenStreetMap ᱢᱮᱯ",
+    "voiceDemoTitle": "ᱟᱲᱟᱝ ᱥᱮᱸᱫᱽᱨᱟ ᱪᱮᱫ ᱞᱮᱠᱟ ᱠᱟᱹᱢᱤᱭᱟ", "voiceDemoHint": "ᱢᱤᱫ ᱫᱟᱹᱭᱠᱟᱹ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱥᱮ ᱢᱟᱭᱤᱠ ᱚᱛᱟᱭ ᱢᱮ᱾",
+    "languagesTitle": "ᱤᱨᱟᱹᱞᱟᱜ ᱥᱮᱰᱭᱩᱞ ᱨᱮᱱᱟᱜ ᱒᱒ ᱥᱤᱧᱚᱛᱤᱭᱟᱹ ᱯᱟᱹᱨᱥᱤ + ᱤᱝᱞᱤᱥ ᱞᱟᱹᱜᱤᱫ ᱛᱮᱭᱟᱨ",
+    "languagesSubtitle": "ᱟᱞᱮ UI ᱛᱚᱨᱡᱚᱢᱟ ᱟᱨ ᱵᱨᱟᱣᱡᱟᱨ ᱟᱲᱟᱝ ᱜᱚᱲᱚ ᱯᱷᱟᱨᱪᱟ ᱛᱮ ᱵᱷᱮᱜᱟᱨ ᱞᱮ ᱫᱚᱦᱚᱭᱟ᱾",
+    "howItWorksTitle": "EasyMaps ᱪᱮᱫ ᱞᱮᱠᱟ ᱠᱟᱹᱢᱤᱭᱟ",
+    "step1Title": "᱑. ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ ᱢᱮ", "step1Desc": "᱒᱓ ᱯᱟᱹᱨᱥᱤ ᱛᱟᱞᱟ ᱨᱮ ᱡᱟᱦᱟᱸ ᱛᱤᱥ ᱜᱮ ᱵᱚᱫᱚᱞ ᱢᱮ᱾",
+    "step2Title": "᱒. ᱨᱚᱲ ᱢᱮ ᱥᱮ ᱴᱷᱟᱶ ᱚᱛᱟᱭ ᱢᱮ", "step2Desc": "ᱪᱟᱞᱟᱜ ᱴᱷᱟᱶ ᱞᱟᱹᱭ ᱢᱮ ᱥᱮ ᱥᱩᱨ ᱨᱮᱱᱟᱜ ᱦᱟᱥᱯᱟᱛᱟᱞ/ᱥᱴᱮᱥᱚᱱ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾",
+    "step3Title": "᱓. ᱯᱷᱟᱨᱪᱟ ᱫᱤᱥᱟᱹ ᱯᱟᱸᱡᱟᱭ ᱢᱮ", "step3Desc": "ᱞᱟᱭᱤᱵᱷ GPS ᱥᱟᱶ ᱥᱟᱸᱜᱷᱟᱨ ᱢᱮ᱾",
+    "accessibilityTitle": "ᱡᱚᱛᱚ ᱦᱚᱲ ᱞᱟᱹᱜᱤᱫ ᱟᱞᱜᱟ ᱰᱤᱡᱟᱭᱤᱱ", "accessibilityDesc": "ᱢᱟᱨᱟᱝ ᱚᱞ, ᱦᱟᱭ ᱠᱚᱱᱴᱨᱟᱥᱴ ᱟᱨ ᱥᱟᱫᱷᱟᱨᱚᱱ ᱥᱠᱨᱤᱱ᱾",
+    "privacyTitle": "ᱟᱢᱟᱜ ᱴᱷᱟᱶ ᱟᱢᱟᱜ ᱛᱤ ᱨᱮ", "privacyDesc": "GPS ᱥᱮ ᱢᱟᱭᱤᱠ ᱞᱟᱦᱟ ᱛᱮ ᱟᱸᱡᱚᱢ ᱦᱩᱭᱩᱜᱼᱟ᱾"
+  },
+  "onboarding": {
+    "title": "EasyMaps ᱨᱮ ᱥᱟᱹᱜᱩᱱ ᱫᱟᱨᱟᱢ", "stepOf": "ᱛᱷᱚᱠ {current} / {total}", "skip": "ᱟᱲᱟᱜ ᱢᱮ", "back": "ᱛᱟᱭᱚᱢ", "next": "ᱞᱟᱦᱟ ᱪᱟᱞᱟᱜ ᱢᱮ", "finish": "EasyMaps ᱮᱛᱚᱦᱚᱵ ᱢᱮ",
+    "welcomeTitle": "ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱛᱮ ᱥᱤᱧᱚᱛ ᱫᱟᱬᱟᱱ ᱢᱮ", "welcomeDesc": "ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱟᱨ ᱟᱲᱟᱝ ᱠᱩᱥᱤ ᱥᱮᱴ ᱢᱮ᱾",
+    "langTitle": "ᱠᱩᱥᱤᱭᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ ᱢᱮ", "langDesc": "ᱡᱚᱛᱚ ᱵᱩᱛᱟᱹᱢ ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱛᱮ ᱧᱮᱞᱚᱜᱼᱟ᱾",
+    "voiceTitle": "ᱟᱲᱟᱝ ᱫᱤᱥᱟᱹ ᱩᱫᱩᱜ", "voiceDesc": "ᱟᱲᱟᱝ ᱫᱤᱥᱟᱹ ᱞᱟᱹᱠᱛᱤ ᱠᱟᱱᱟ ᱥᱮ ᱵᱟᱝ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾",
+    "voiceEnable": "ᱟᱲᱟᱝ ᱫᱤᱥᱟᱹ ᱚᱱ ᱢᱮ", "voiceDisable": "ᱥᱠᱨᱤᱱ ᱨᱮ ᱯᱟᱲᱦᱟᱣ ᱤᱧ ᱠᱩᱥᱤᱭᱟᱜᱼᱟ",
+    "locationTitle": "ᱴᱷᱟᱶ ᱟᱸᱡᱚᱢ", "locationDesc": "ᱟᱢᱟᱜ ᱴᱷᱟᱶ ᱩᱫᱩᱜ ᱞᱟᱹᱜᱤᱫ GPS ᱞᱟᱹᱠᱛᱤᱭᱟ᱾",
+    "locationGrant": "ᱴᱷᱟᱶ ᱟᱸᱡᱚᱢ ᱮᱢᱚᱜ ᱢᱮ", "locationGranted": "ᱟᱸᱡᱚᱢ ᱧᱟᱢ ᱮᱱᱟ", "locationDenied": "ᱵᱟᱭ ᱧᱟᱢ ᱞᱮᱱᱟ — ᱴᱟᱭᱤᱯ ᱠᱟᱛᱮ ᱥᱮᱸᱫᱽᱨᱟ ᱜᱟᱱᱚᱜᱼᱟ",
+    "micTitle": "ᱢᱟᱭᱤᱠᱨᱳᱯᱷᱳᱱ ᱟᱸᱡᱚᱢ", "micDesc": "ᱟᱢ ᱨᱚᱲ ᱡᱚᱠᱷᱚᱡ ᱜᱮ ᱢᱟᱭᱤᱠ ᱵᱮᱵᱷᱟᱨᱚᱜᱼᱟ᱾",
+    "micGrant": "ᱢᱟᱭᱤᱠ ᱵᱤᱰᱟᱹᱣ ᱢᱮ", "micGranted": "ᱢᱟᱭᱤᱠ ᱛᱮᱭᱟᱨ ᱜᱮᱭᱟ", "micDenied": "ᱢᱟᱭᱤᱠ ᱵᱟᱭ ᱧᱟᱢ ᱞᱮᱱᱟ",
+    "a11yTitle": "ᱥᱩᱵᱤᱫᱷᱟ ᱟᱨ ᱮᱠᱥᱮᱥᱤᱵᱤᱞᱤᱴᱤ", "a11yDesc": "ᱢᱟᱨᱟᱝ ᱚᱞ ᱥᱮ ᱦᱟᱭ ᱠᱚᱱᱴᱨᱟᱥᱴ ᱚᱱ ᱢᱮ᱾",
+    "readyTitle": "ᱟᱢ ᱛᱮᱭᱟᱨ ᱜᱮᱭᱟᱢ", "readyDesc": "ᱟᱢᱟᱜ ᱠᱩᱥᱤ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ᱾"
+  },
+  "map": {
+    "searchPlaceholder": "ᱴᱷᱟᱶ, ᱥᱴᱮᱥᱚᱱ, ᱦᱟᱥᱯᱟᱛᱟᱞ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ...", "originPlaceholder": "ᱱᱤᱛᱚᱜᱟᱜ ᱴᱷᱟᱶ", "voiceSearch": "ᱟᱲᱟᱝ ᱥᱮᱸᱫᱽᱨᱟ", "listening": "ᱟᱸᱡᱚᱢᱮᱫᱟᱹᱧ... ᱨᱚᱲ ᱢᱮ",
+    "recognisedPrompt": "ᱟᱢ ᱱᱚᱣᱟᱢ ᱢᱮᱱ ᱠᱮᱫᱟ:", "confirmSearch": "ᱱᱚᱣᱟ ᱴᱷᱟᱶ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ", "editQuery": "ᱥᱟᱯᱲᱟᱣ ᱢᱮ", "useManualInput": "ᱴᱟᱭᱤᱯ ᱢᱮ",
+    "recenter": "ᱤᱧᱟᱜ ᱴᱷᱟᱶ", "zoomIn": "ᱡᱩᱢ ᱤᱱ", "zoomOut": "ᱡᱩᱢ ᱟᱣᱩᱴ", "nearbyTitle": "ᱥᱩᱨ ᱨᱮᱱᱟᱜ ᱞᱟᱹᱠᱛᱤ ᱴᱷᱟᱶ", "recentTitle": "ᱱᱤᱛᱚᱜᱟᱜ ᱥᱮᱸᱫᱽᱨᱟ", "savedQuick": "ᱥᱟᱧᱪᱟᱣ ᱴᱷᱟᱶ",
+    "noResults": "ᱪᱮᱫ ᱴᱷᱟᱶ ᱦᱚᱸ ᱵᱟᱝ ᱧᱟᱢ ᱞᱮᱱᱟ᱾", "searching": "ᱥᱟᱹᱨᱤ ᱴᱷᱟᱶ ᱥᱮᱸᱫᱽᱨᱟᱜ ᱠᱟᱱᱟ...", "selectDestination": "ᱦᱚᱨ ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱴᱷᱟᱶ ᱵᱟᱪᱷᱟᱣ ᱢᱮ",
+    "categories": { "hospital": "ᱦᱟᱥᱯᱟᱛᱟᱞ", "railway": "ᱨᱮᱞ ᱥᱴᱮᱥᱚᱱ", "bus": "ᱵᱟᱥ ᱥᱴᱚᱯ", "airport": "ᱩᱰᱟᱹᱱ ᱰᱟᱹᱦᱤ", "restaurant": "ᱨᱮᱥᱴᱚᱨᱮᱱᱴ", "atm": "ᱮᱴᱤᱮᱢ", "petrol": "ᱯᱮᱴᱨᱚᱞ ᱯᱟᱢᱯ", "pharmacy": "ᱨᱟᱱ ᱫᱚᱠᱟᱱ" }
+  },
+  "route": {
+    "title": "ᱦᱚᱨ ᱧᱮᱞ", "calculating": "ᱥᱟᱹᱨᱤ ᱦᱚᱨ ᱞᱮᱠᱷᱟᱜ ᱠᱟᱱᱟ...", "compareRoutes": "ᱧᱟᱢᱚᱜ ᱦᱚᱨ ᱠᱚ", "routeOption": "ᱦᱚᱨ {index}", "fastest": "ᱥᱟᱞᱟᱦᱟ",
+    "modes": { "driving": "ᱜᱟᱹᱰᱤ", "walking": "ᱛᱟᱲᱟᱢ", "cycling": "ᱥᱟᱭᱠᱮᱞ" }, "distance": "ᱥᱟᱺᱜᱤᱧ", "eta": "ᱚᱠᱛᱚ", "arrivalAt": "ᱥᱮᱴᱮᱨᱚᱜ ᱚᱠᱛᱚ",
+    "startNavigation": "ᱱᱮᱵᱷᱤᱜᱮᱥᱚᱱ ᱮᱛᱚᱦᱚᱵ ᱢᱮ", "changeDestination": "ᱴᱷᱟᱶ ᱵᱚᱫᱚᱞ ᱢᱮ", "savePlace": "ᱥᱟᱧᱪᱟᱣ ᱢᱮ", "savedPlace": "ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ"
+  },
+  "navigation": {
+    "liveStatus": "ᱞᱟᱭᱤᱵᱷ GPS ᱱᱮᱵᱷᱤᱜᱮᱥᱚᱱ", "nextTurn": "ᱞᱟᱦᱟ ᱟᱹᱪᱩᱨ", "remaining": "ᱥᱟᱨᱮᱡ", "rerouting": "ᱵᱷᱩᱞ ᱦᱚᱨ — ᱱᱟᱣᱟ ᱦᱚᱨ ᱥᱮᱸᱫᱽᱨᱟᱜ ᱠᱟᱱᱟ...", "rerouteSuccess": "ᱦᱚᱨ ᱟᱯᱰᱮᱴ ᱮᱱᱟ",
+    "arrivedTitle": "ᱟᱢ ᱥᱮᱴᱮᱨ ᱮᱱᱟᱢ!", "arrivedDesc": "ᱟᱢ {destination} ᱨᱮᱢ ᱥᱮᱴᱮᱨ ᱮᱱᱟ᱾", "done": "ᱥᱟᱸᱜᱷᱟᱨ ᱢᱩᱪᱟᱹᱫ ᱢᱮ", "exit": "ᱚᱰᱚᱠᱚᱜ ᱢᱮ",
+    "exitConfirmTitle": "ᱱᱮᱵᱷᱤᱜᱮᱥᱚᱱ ᱵᱚᱸᱫᱽ ᱟᱢ?", "exitConfirmDesc": "ᱥᱟᱹᱨᱤ ᱜᱮ ᱫᱤᱥᱟᱹ ᱩᱫᱩᱜ ᱵᱚᱸᱫᱽ ᱥᱟᱱᱟᱢ ᱠᱟᱱᱟ?", "exitConfirmYes": "ᱦᱮᱸ, ᱵᱚᱸᱫᱽ ᱢᱮ", "exitConfirmNo": "ᱪᱟᱞᱟᱣ ᱫᱚᱦᱚᱭ ᱢᱮ",
+    "muteVoice": "ᱟᱲᱟᱝ ᱵᱚᱸᱫᱽ", "unmuteVoice": "ᱟᱲᱟᱝ ᱚᱱ", "repeatInstruction": "ᱟᱨᱦᱚᱸ ᱞᱟᱹᱭ ᱢᱮ"
+  },
+  "saved": { "title": "ᱥᱟᱧᱪᱟᱣ ᱴᱷᱟᱶ", "subtitle": "ᱚᱲᱟᱜ, ᱠᱟᱹᱢᱤ ᱟᱨ ᱠᱩᱥᱤ ᱴᱷᱟᱶ᱾", "addPlace": "ᱱᱟᱣᱟ ᱴᱷᱟᱶ ᱥᱮᱞᱮᱫ ᱢᱮ", "home": "ᱚᱲᱟᱜ", "work": "ᱠᱟᱹᱢᱤ", "favourite": "ᱠᱩᱥᱤᱭᱟᱜ", "rename": "ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞ ᱢᱮ", "delete": "ᱢᱮᱴᱟᱣ ᱢᱮ", "navigateTo": "ᱱᱚᱸᱰᱮ ᱪᱟᱞᱟᱜ ᱢᱮ", "empty": "ᱥᱟᱧᱪᱟᱣ ᱴᱷᱟᱶ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾", "signInPrompt": "ᱥᱤᱝᱠ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱭᱤᱱ ᱤᱱ ᱢᱮ᱾" },
+  "history": { "title": "ᱥᱟᱸᱜᱷᱟᱨ ᱱᱟᱜᱟᱢ", "subtitle": "ᱟᱢᱟᱜ ᱢᱟᱨᱮ ᱥᱟᱸᱜᱷᱟᱨ ᱠᱚ᱾", "clearAll": "ᱱᱟᱜᱟᱢ ᱥᱟᱯᱷᱟᱭ ᱢᱮ", "confirmClear": "ᱡᱚᱛᱚ ᱱᱟᱜᱟᱢ ᱢᱮᱴᱟᱣᱟᱢ?", "empty": "ᱥᱟᱸᱜᱷᱟᱨ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾", "distance": "ᱥᱟᱺᱜᱤᱧ", "duration": "ᱚᱠᱛᱚ", "mode": "ᱛᱚᱨᱤᱠᱟ", "date": "ᱢᱟᱹᱦᱤᱛ", "replay": "ᱟᱨᱦᱚᱸ ᱪᱟᱞᱟᱜ ᱢᱮ" },
+  "settings": { "title": "ᱥᱮᱴᱤᱝ ᱟᱨ ᱮᱠᱥᱮᱥᱤᱵᱤᱞᱤᱴᱤ", "languageSection": "ᱯᱟᱹᱨᱥᱤ", "uiLanguage": "ᱤᱱᱴᱟᱨᱯᱷᱮᱥ ᱯᱟᱹᱨᱥᱤ", "voiceSection": "ᱟᱲᱟᱝ", "voiceLanguage": "ᱟᱲᱟᱝ ᱯᱟᱹᱨᱥᱤ", "speechSpeed": "ᱨᱚᱲ ᱛᱟᱹᱯᱤᱥ", "voiceGuidance": "ᱟᱲᱟᱝ ᱫᱤᱥᱟᱹ", "a11ySection": "ᱮᱠᱥᱮᱥᱤᱵᱤᱞᱤᱴᱤ", "largeText": "ᱚᱞ ᱢᱟᱯ", "textNormal": "ᱥᱟᱫᱷᱟᱨᱚᱱ", "textLarge": "ᱢᱟᱨᱟᱝ", "textXl": "ᱟᱹᱰᱤ ᱢᱟᱨᱟᱝ", "highContrast": "ᱦᱟᱭ ᱠᱚᱱᱴᱨᱟᱥᱴ", "reducedMotion": "ᱠᱚᱢ ᱞᱟᱲᱟᱣ", "simplifiedMode": "ᱟᱞᱜᱟ ᱥᱠᱨᱤᱱ", "themeSection": "ᱛᱷᱤᱢ", "themeLight": "ᱢᱟᱨᱥᱟᱞ", "themeDark": "ᱧᱩᱛ", "privacySection": "ᱱᱤᱡᱮᱨᱟᱜ", "historyConsent": "ᱱᱟᱜᱟᱢ ᱥᱟᱧᱪᱟᱣ", "analyticsConsent": "ᱵᱮᱜᱚᱨ ᱧᱩᱛᱩᱢ ᱰᱮᱴᱟ ᱦᱟᱹᱴᱤᱧ", "accountSection": "ᱮᱠᱟᱣᱩᱱᱴ", "clearHistory": "ᱱᱟᱜᱟᱢ ᱢᱮᱴᱟᱣ ᱢᱮ", "signOut": "ᱥᱟᱭᱤᱱ ᱟᱣᱩᱴ" },
+  "languages": { "searchPlaceholder": "᱒᱓ ᱯᱟᱹᱨᱥᱤ ᱛᱟᱞᱟ ᱨᱮ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ...", "uiSupported": "UI ᱛᱚᱨᱡᱚᱢᱟ", "sttAvailable": "ᱟᱲᱟᱝ ᱤᱱᱯᱩᱴ ᱛᱮᱭᱟᱨ", "sttUnavailable": "ᱴᱟᱭᱤᱯᱤꯡ ᱥᱩᱢᱩᱝ", "ttsAvailable": "ᱟᱲᱟᱝ ᱟᱣᱩᱴᱯᱩᱴ ᱛᱮᱭᱟᱨ", "ttsUnavailable": "ᱚᱞ ᱥᱩᱢᱩᱝ", "rtlBadge": "RTL ᱞᱮᱟᱣᱩᱴ" },
+  "errors": { "locationDenied": "ᱴᱷᱟᱶ ᱟᱸᱡᱚᱢ ᱵᱟᱭ ᱧᱟᱢ ᱞᱮᱱᱟ᱾", "gpsUnavailable": "GPS ᱥᱤᱜᱱᱟᱞ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾", "poorGps": "GPS ᱴᱷᱤᱠ ᱠᱚᱢ ᱜᱮᱭᱟ ({meters} ᱢᱤ)᱾", "micDenied": "ᱢᱟᱭᱤᱠ ᱟᱸᱡᱚᱢ ᱵᱟᱭ ᱧᱟᱢ ᱞᱮᱱᱟ᱾", "speechUnsupported": "{language} ᱞᱟᱹᱜᱤᱫ ᱟᱲᱟᱝ ᱥᱮᱸᱫᱽᱨᱟ ᱱᱚᱣᱟ ᱵᱨᱟᱣᱡᱟᱨ ᱨᱮ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾", "offline": "ᱟᱢ ᱚᱯᱷᱞᱟᱭᱤᱱ ᱨᱮ ᱢᱮᱱᱟᱢᱟ᱾", "apiUnavailable": "ᱢᱮᱯ ᱥᱮᱵᱟ ᱵᱟᱝ ᱧᱟᱢᱚᱜ ᱠᱟᱱᱟ᱾", "routeFailed": "ᱦᱚᱨ ᱵᱟᱝ ᱧᱟᱢ ᱞᱮᱱᱟ᱾", "tabHidden": "GPS ᱟᱯᱰᱮᱴᱚᱜ ᱠᱟᱱᱟ...", "sessionExpired": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱟᱨᱦᱚᱸ ᱥᱟᱭᱤᱱ ᱤᱱ ᱢᱮ᱾", "retry": "ᱟᱨᱦᱚᱸ ᱠᱩᱨᱩᱢᱩᱴᱩᱭ ᱢᱮ" },
+  "units": { "m": "ᱢᱤ", "km": "ᱠᱤᱢᱤ", "min": "ᱢᱤᱱᱤᱴ", "hr": "ᱴᱟᱲᱟᱝ" }
+}

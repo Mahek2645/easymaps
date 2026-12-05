@@ -1,0 +1,57 @@
+{
+  "app": { "name": "ايزي ميپس", "tagline": "پنهنجو رستو ڳولهيو. پنهنجي ٻوليءَ ۾.", "skipToContent": "مکيه مواد ڏانهن وڃو" },
+  "nav": { "home": "گهر", "navigate": "نيويگيٽ", "saved": "محفوظ جڳهيون", "history": "تاريخ", "settings": "سيٽنگون", "onboarding": "سيٽ اپ گائيڊ", "signIn": "سائين ان", "signOut": "سائين آئوٽ", "language": "ٻولي" },
+  "landing": {
+    "badge": "هر هندستاني ٻوليءَ لاءِ آواز-پهرين نيويگيشن",
+    "heroTitle": "هندستان ۾ ڪيتريون ئي ٻوليون آهن. توهان جي سفر کي اهي سڀ سمجهڻ گهرجن.",
+    "heroSubtitle": "پنهنجي ٻوليءَ ۾ منزل ٻڌايو. واضح موڙ-به-موڙ هدايتون ۽ وڏا ڪارڊ حاصل ڪريو.",
+    "ctaStart": "نيويگيشن شروع ڪريو", "ctaExplore": "خاصيتون ڏسو", "ctaOnboarding": "پهرين سيٽ اپ ڪريو",
+    "previewTitle": "لائيو نقشو ۽ آواز پريويو", "previewSubtitle": "حقيقي OpenStreetMap نقشو",
+    "voiceDemoTitle": "آواز سان ڳولا ڪيئن ڪم ڪري ٿي", "voiceDemoHint": "مثال چونڊيو يا مائيڪ دٻايو.",
+    "languagesTitle": "اٺين شيڊول جي سمورين 22 هندستاني ٻولين + انگريزي لاءِ تيار",
+    "languagesSubtitle": "اسان UI ترجمي ۽ برائوزر آواز سپورٽ کي واضح طور تي الڳ رکون ٿا.",
+    "howItWorksTitle": "EasyMaps ڪيئن ڪم ڪري ٿو",
+    "step1Title": "1. پنهنجي ٻولي چونڊيو", "step1Desc": "23 ٻولين ۾ ڪنهن به وقت تبديل ڪريو.",
+    "step2Title": "2. ڳالهايو يا جڳهه تي ٽيپ ڪريو", "step2Desc": "منزل ٻڌايو يا ويجهو اسٽيشن/اسپتال چونڊيو.",
+    "step3Title": "3. واضح هدايتن تي عمل ڪريو", "step3Desc": "لائيو GPS سان سفر ڪريو.",
+    "accessibilityTitle": "سڀني لاءِ آسان ڊزائين", "accessibilityDesc": "وڏو متن، هاءِ ڪنٽراسٽ ۽ سادي اسڪرين.",
+    "privacyTitle": "توهان جي جڳهه توهان جي اختيار ۾", "privacyDesc": "GPS يا مائيڪ کان اڳ اجازت ورتي ويندي آهي."
+  },
+  "onboarding": {
+    "title": "EasyMaps ۾ ڀليڪار", "stepOf": "قدم {current} / {total}", "skip": "ڇڏيو", "back": "پوئتي", "next": "اڳتي وڌو", "finish": "EasyMaps شروع ڪريو",
+    "welcomeTitle": "پنهنجي ٻوليءَ ۾ هندستان گهمو", "welcomeDesc": "پنهنجي ٻولي ۽ آواز ترجيحات سيٽ ڪريو.",
+    "langTitle": "پسنديده ٻولي چونڊيو", "langDesc": "سڀ بٽڻ توهان جي ٻوليءَ ۾ هوندا.",
+    "voiceTitle": "آواز رهنمائي", "voiceDesc": "چونڊيو ته آواز هدايتون گهرجن يا نه.",
+    "voiceEnable": "آواز رهنمائي آن ڪريو", "voiceDisable": "اسڪرين تي پڙهڻ پسند اٿم",
+    "locationTitle": "لوڪيشن اجازت", "locationDesc": "توهان جي جڳهه ڏيکارڻ لاءِ GPS گهربل آهي.",
+    "locationGrant": "لوڪيشن اجازت ڏيو", "locationGranted": "اجازت ملي وئي", "locationDenied": "انڪار — ٽائيپ ڪري ڳولي سگهو ٿا",
+    "micTitle": "مائيڪروفون اجازت", "micDesc": "توهان جي ڳالهائڻ وقت ئي مائيڪ استعمال ٿيندو.",
+    "micGrant": "مائيڪ چيڪ ڪريو", "micGranted": "مائيڪ تيار آهي", "micDenied": "مائيڪ انڪار",
+    "a11yTitle": "سهولت ۽ رسائي", "a11yDesc": "وڏو متن يا هاءِ ڪنٽراسٽ آن ڪريو.",
+    "readyTitle": "توهان تيار آهيو", "readyDesc": "توهان جون ترجيحات محفوظ ٿي ويون."
+  },
+  "map": {
+    "searchPlaceholder": "منزل، اسٽيشن، اسپتال ڳوليو...", "originPlaceholder": "موجوده جڳهه", "voiceSearch": "آواز ڳولا", "listening": "ٻڌي رهيو آهيان... ڳالهايو",
+    "recognisedPrompt": "ڇا توهان چيو:", "confirmSearch": "هي جڳهه ڳوليو", "editQuery": "ترميم", "useManualInput": "ٽائيپ ڪريو",
+    "recenter": "منهنجي جڳهه", "zoomIn": "زوم ان", "zoomOut": "زوم آئوٽ", "nearbyTitle": "ويجهيون سهولتون", "recentTitle": "تازيون ڳولائون", "savedQuick": "محفوظ جڳهيون",
+    "noResults": "ڪا به جڳهه نه ملي.", "searching": "حقيقي جڳهيون ڳولي رهيا آهيون...", "selectDestination": "رستو ڏسڻ لاءِ منزل چونڊيو",
+    "categories": { "hospital": "اسپتال", "railway": "ريلوي اسٽيشن", "bus": "بس اسٽاپ", "airport": "هوائي اڏو", "restaurant": "ريسٽورنٽ", "atm": "اي ٽي ايم", "petrol": "پيٽرول پمپ", "pharmacy": "فارميسي" }
+  },
+  "route": {
+    "title": "رستي جو پريويو", "calculating": "حقيقي رستو حساب ٿي رهيو آهي...", "compareRoutes": "موجود رستا", "routeOption": "رستو {index}", "fastest": "تجويز ڪيل",
+    "modes": { "driving": "گاڏي", "walking": "پيادل", "cycling": "سائيڪل" }, "distance": "فاصلو", "eta": "وقت", "arrivalAt": "پهچڻ جو وقت",
+    "startNavigation": "نيويگيشن شروع ڪريو", "changeDestination": "منزل بدلايو", "savePlace": "محفوظ ڪريو", "savedPlace": "محفوظ ٿيل"
+  },
+  "navigation": {
+    "liveStatus": "لائيو GPS نيويگيشن", "nextTurn": "اڳيون موڙ", "remaining": "باقي", "rerouting": "غلط رستو — نئون رستو ڳولي رهيو آهي...", "rerouteSuccess": "رستو اپڊيٽ ٿيو",
+    "arrivedTitle": "توهان پهچي ويا آهيو!", "arrivedDesc": "توهان {destination} پهچي ويا آهيو.", "done": "سفر مڪمل ڪريو", "exit": "ٻاهر نڪرو",
+    "exitConfirmTitle": "نيويگيشن بند ڪجي؟", "exitConfirmDesc": "ڇا توهان رهنمائي بند ڪرڻ چاهيو ٿا؟", "exitConfirmYes": "ها، بند ڪريو", "exitConfirmNo": "جاري رکو",
+    "muteVoice": "آواز بند", "unmuteVoice": "آواز آن", "repeatInstruction": "ٻيهر چئو"
+  },
+  "saved": { "title": "محفوظ جڳهيون", "subtitle": "گهر، ڪم ۽ پسنديده جڳهيون.", "addPlace": "نئين جڳهه شامل ڪريو", "home": "گهر", "work": "ڪم", "favourite": "پسنديده", "rename": "نالو بدلايو", "delete": "ختم ڪريو", "navigateTo": "هتي وڃو", "empty": "ڪا به محفوظ جڳهه ناهي.", "signInPrompt": "سنڪ لاءِ سائين ان ڪريو." },
+  "history": { "title": "سفر تاريخ", "subtitle": "توهان جا پوئين سفر.", "clearAll": "تاريخ صاف ڪريو", "confirmClear": "سموري تاريخ ختم ڪجي؟", "empty": "ڪو به سفر درج ناهي.", "distance": "فاصلو", "duration": "مدت", "mode": "طريقو", "date": "تاريخ", "replay": "ٻيهر وڃو" },
+  "settings": { "title": "سيٽنگون ۽ رسائي", "languageSection": "ٻولي", "uiLanguage": "انٽرفيس ٻولي", "voiceSection": "آواز", "voiceLanguage": "آواز ٻولي", "speechSpeed": "رفتار", "voiceGuidance": "آواز هدايتون", "a11ySection": "رسائي موڊ", "largeText": "متن سائز", "textNormal": "عام", "textLarge": "وڏو", "textXl": "تمام وڏو", "highContrast": "هاءِ ڪنٽراسٽ", "reducedMotion": "گهمڻ گهٽايو", "simplifiedMode": "سادي اسڪرين", "themeSection": "ٿيم", "themeLight": "روشن", "themeDark": "اونداهو", "privacySection": "رازداري", "historyConsent": "تاريخ محفوظ رکو", "analyticsConsent": "گمنام ڊيٽا شيئر", "accountSection": "اڪائونٽ", "clearHistory": "تاريخ صاف ڪريو", "signOut": "سائين آئوٽ" },
+  "languages": { "searchPlaceholder": "23 ٻولين مان ڳوليو...", "uiSupported": "UI ترجمو", "sttAvailable": "آواز ان پٽ تيار", "sttUnavailable": "صرف ٽائيپنگ", "ttsAvailable": "آواز آئوٽ پٽ تيار", "ttsUnavailable": "صرف لکيل", "rtlBadge": "RTL لي آئوٽ" },
+  "errors": { "locationDenied": "لوڪيشن اجازت رد ڪئي وئي.", "gpsUnavailable": "GPS سگنل ناهي.", "poorGps": "GPS درستگي گهٽ ({meters} م).", "micDenied": "مائيڪ اجازت رد ڪئي وئي.", "speechUnsupported": "{language} لاءِ آواز ڳولا هن برائوزر ۾ ناهي.", "offline": "توهان آفلائن آهيو.", "apiUnavailable": "نقشو سروس دستياب ناهي.", "routeFailed": "رستو نه ملي سگهيو.", "tabHidden": "GPS اپڊيٽ ٿي رهيو آهي...", "sessionExpired": "مهرباني ڪري ٻيهر سائين ان ڪريو.", "retry": "ٻيهر ڪوشش ڪريو" },
+  "units": { "m": "م", "km": "ڪم", "min": "منٽ", "hr": "ڪلاڪ" }
+}

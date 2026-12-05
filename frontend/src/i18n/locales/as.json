@@ -1,0 +1,57 @@
+{
+  "app": { "name": "ইজিমেপছ", "tagline": "আপোনাৰ পথ বিচাৰক। আপোনাৰ ভাষাত।", "skipToContent": "মূল বিষয়বস্তুলৈ যাওক" },
+  "nav": { "home": "হোম", "navigate": "নেভিগেট", "saved": "সংৰক্ষিত স্থান", "history": "ইতিহাস", "settings": "ছেটিংছ", "onboarding": "ছেটআপ গাইড", "signIn": "ছাইন ইন", "signOut": "ছাইন আউট", "language": "ভাষা" },
+  "landing": {
+    "badge": "প্ৰতিটো ভাৰতীয় ভাষাৰ বাবে ভইচ-প্ৰথম নেভিগেশ্যন",
+    "heroTitle": "ভাৰতত বহুতো ভাষা আছে। আপোনাৰ যাত্ৰাই সেই সকলো বুজি পোৱা উচিত।",
+    "heroSubtitle": "নিজৰ ভাষাত গন্তব্যস্থান কওক। স্পষ্ট দিশ-নিৰ্দেশনা আৰু ডাঙৰ কাৰ্ড পাওক।",
+    "ctaStart": "নেভিগেশ্যন আৰম্ভ কৰক", "ctaExplore": "বৈশিষ্ট্য চাওক", "ctaOnboarding": "প্ৰথমে ছেটআপ কৰক",
+    "previewTitle": "লাইভ মেপ আৰু ভইচ পূৰ্বদৰ্শন", "previewSubtitle": "বাস্তৱ OpenStreetMap মানচিত্ৰ",
+    "voiceDemoTitle": "ভইচ অনুসন্ধান কেনেকৈ কাম কৰে", "voiceDemoHint": "এটা উদাহৰণ বাছক বা মাইক বুটাম টিপক।",
+    "languagesTitle": "অষ্টম অনুসূচীৰ ২২টা ভাৰতীয় ভাষা + ইংৰাজীৰ বাবে নিৰ্মিত",
+    "languagesSubtitle": "আমি UI অনুবাদ আৰু ব্ৰাউজাৰ ভইচ সমৰ্থন স্পষ্টভাৱে পৃথক ৰাখো।",
+    "howItWorksTitle": "EasyMaps কেনেকৈ কাম কৰে",
+    "step1Title": "১. ভাষা বাছক", "step1Desc": "২৩টা ভাষাৰ মাজত যিকোনো সময়ত সলনি কৰক।",
+    "step2Title": "২. কওক বা স্থান টিপক", "step2Desc": "গন্তব্যস্থান কওক বা ওচৰৰ হস্পিতাল/ষ্টেচন বাছক।",
+    "step3Title": "৩. স্পষ্ট নিৰ্দেশ মানি চলক", "step3Desc": "লাইভ GPS সহ যাত্ৰা কৰক।",
+    "accessibilityTitle": "সকলোৰে বাবে সহজ ডিজাইন", "accessibilityDesc": "ডাঙৰ আখৰ, হাই কনট্ৰাষ্ট আৰু সৰল স্ক্ৰীণ।",
+    "privacyTitle": "আপোনাৰ স্থান আপোনাৰ নিয়ন্ত্ৰণত", "privacyDesc": "GPS বা মাইক ব্যৱহাৰৰ আগতে অনুমতি লোৱা হয়।"
+  },
+  "onboarding": {
+    "title": "EasyMaps-লৈ স্বাগতম", "stepOf": "খোজ {current} / {total}", "skip": "এৰাই যাওক", "back": "পিছলৈ", "next": "আগবাঢ়ক", "finish": "EasyMaps আৰম্ভ কৰক",
+    "welcomeTitle": "নিজৰ ভাষাত ভাৰত ভ্ৰমণ কৰক", "welcomeDesc": "আপোনাৰ ভাষা আৰু ভইচ পছন্দ ছেট কৰোঁ।",
+    "langTitle": "পছন্দৰ ভাষা বাছক", "langDesc": "সকলো বুটাম আপোনাৰ ভাষাত থাকিব।",
+    "voiceTitle": "ভইচ নিৰ্দেশনা", "voiceDesc": "ভইচ নিৰ্দেশনা বিচাৰেনে বাছক।",
+    "voiceEnable": "ভইচ নিৰ্দেশনা অন কৰক", "voiceDisable": "স্ক্ৰীণত পঢ়িবলৈ পছন্দ কৰোঁ",
+    "locationTitle": "লোকেশ্যন অনুমতি", "locationDesc": "আপোনাৰ স্থান দেখুৱাবলৈ GPS প্ৰয়োজন।",
+    "locationGrant": "লোকেশ্যন অনুমতি দিয়ক", "locationGranted": "অনুমতি দিয়া হ'ল", "locationDenied": "নাকচ — টাইপ কৰি বিচাৰিব পাৰিব",
+    "micTitle": "মাইক্ৰ'ফোন অনুমতি", "micDesc": "আপুনি কথা কোৱাৰ সময়তহে মাইক ব্যৱহাৰ হয়।",
+    "micGrant": "মাইক পৰীক্ষা কৰক", "micGranted": "মাইক সাজু", "micDenied": "মাইক নাকচ",
+    "a11yTitle": "সুবিধা আৰু সুলভতা", "a11yDesc": "ডাঙৰ আখৰ বা হাই কনট্ৰাষ্ট অন কৰক।",
+    "readyTitle": "আপুনি সাজু", "readyDesc": "আপোনাৰ পছন্দ সংৰক্ষিত হ'ল।"
+  },
+  "map": {
+    "searchPlaceholder": "স্থান, ষ্টেচন, হস্পিতাল বিচাৰক...", "originPlaceholder": "বৰ্তমান স্থান", "voiceSearch": "ভইচ অনুসন্ধান", "listening": "শুনি আছোঁ... কওক",
+    "recognisedPrompt": "আপুনি ক'লে নেকি:", "confirmSearch": "এই স্থান বিচাৰক", "editQuery": "সম্পাদনা", "useManualInput": "লিখক",
+    "recenter": "মোৰ স্থান", "zoomIn": "জুম ইন", "zoomOut": "জুম আউট", "nearbyTitle": "ওচৰৰ সেৱাসমূহ", "recentTitle": "শেহতীয়া অনুসন্ধান", "savedQuick": "সংৰক্ষিত স্থান",
+    "noResults": "কোনো স্থান পোৱা নগ'ল।", "searching": "বাস্তৱ স্থান বিচৰা হৈছে...", "selectDestination": "পথ চাবলৈ স্থান বাছক",
+    "categories": { "hospital": "হস্পিতাল", "railway": "ৰেল ষ্টেচন", "bus": "বাছ ষ্টপ", "airport": "বিমানবন্দৰ", "restaurant": "ৰেষ্টুৰেণ্ট", "atm": "এটিএম", "petrol": "পেট্ৰ'ল পাম্প", "pharmacy": "ফাৰ্মাচী" }
+  },
+  "route": {
+    "title": "পথ পূৰ্বদৰ্শন", "calculating": "বাস্তৱ পথ গণনা কৰা হৈছে...", "compareRoutes": "উপলব্ধ পথ", "routeOption": "পথ {index}", "fastest": "পৰামৰ্শিত",
+    "modes": { "driving": "গাড়ী", "walking": "খোজকাঢ়ি", "cycling": "চাইকেল" }, "distance": "দূৰত্ব", "eta": "সময়", "arrivalAt": "পোৱাৰ সময়",
+    "startNavigation": "নেভিগেশ্যন আৰম্ভ কৰক", "changeDestination": "স্থান সলনি কৰক", "savePlace": "সংৰক্ষণ কৰক", "savedPlace": "সংৰক্ষিত"
+  },
+  "navigation": {
+    "liveStatus": "লাইভ GPS নেভিগেশ্যন", "nextTurn": "পৰৱৰ্তী ভাঁজ", "remaining": "বাকী", "rerouting": "ভুল পথ — নতুন পথ বিচৰা হৈছে...", "rerouteSuccess": "পথ আপডেট হ'ল",
+    "arrivedTitle": "আপুনি আহি পালে!", "arrivedDesc": "আপুনি {destination} পালেহি।", "done": "যাত্ৰা সমাপ্ত কৰক", "exit": "ওলাই যাওক",
+    "exitConfirmTitle": "নেভিগেশ্যন বন্ধ কৰিবনে?", "exitConfirmDesc": "আপুনি সঁচাকৈয়ে বন্ধ কৰিব বিচাৰেনে?", "exitConfirmYes": "হয়, বন্ধ কৰক", "exitConfirmNo": "চলাই যাওক",
+    "muteVoice": "ভইচ বন্ধ", "unmuteVoice": "ভইচ অন", "repeatInstruction": "আকৌ কওক"
+  },
+  "saved": { "title": "সংৰক্ষিত স্থান", "subtitle": "ঘৰ, কাম আৰু প্ৰিয় স্থান।", "addPlace": "নতুন স্থান যোগ কৰক", "home": "ঘৰ", "work": "কাম", "favourite": "প্ৰিয়", "rename": "নাম সলনি", "delete": "মচক", "navigateTo": "ইয়ালৈ যাওক", "empty": "কোনো সংৰক্ষিত স্থান নাই।", "signInPrompt": "ছিংক কৰিবলৈ ছাইন ইন কৰক।" },
+  "history": { "title": "যাত্ৰাৰ ইতিহাস", "subtitle": "আপোনাৰ পূৰ্বৰ যাত্ৰাসমূহ।", "clearAll": "ইতিহাস মচক", "confirmClear": "সকলো ইতিহাস মচিবনে?", "empty": "কোনো যাত্ৰা নাই।", "distance": "দূৰত্ব", "duration": "সময়", "mode": "মাধ্যম", "date": "তাৰিখ", "replay": "আকৌ যাওক" },
+  "settings": { "title": "ছেটিংছ আৰু সুলভতা", "languageSection": "ভাষা", "uiLanguage": "ইণ্টাৰফেচ ভাষা", "voiceSection": "ভইচ", "voiceLanguage": "ভইচ ভাষা", "speechSpeed": "গতি", "voiceGuidance": "ভইচ নিৰ্দেশনা", "a11ySection": "সুলভতা", "largeText": "আখৰৰ আকাৰ", "textNormal": "স্বাভাৱিক", "textLarge": "ডাঙৰ", "textXl": "অতি ডাঙৰ", "highContrast": "হাই কনট্ৰাষ্ট", "reducedMotion": "কম গতি", "simplifiedMode": "সৰল স্ক্ৰীণ", "themeSection": "থীম", "themeLight": "পোহৰ", "themeDark": "আন্ধাৰ", "privacySection": "গোপনীয়তা", "historyConsent": "ইতিহাস সংৰক্ষণ", "analyticsConsent": "বেনামী তথ্য শ্বেয়াৰ", "accountSection": "একাউণ্ট", "clearHistory": "ইতিহাস মচক", "signOut": "ছাইন আউট" },
+  "languages": { "searchPlaceholder": "২৩টা ভাষাত বিচাৰক...", "uiSupported": "UI অনুবাদ", "sttAvailable": "ভইচ ইনপুট সাজু", "sttUnavailable": "কেৱল টাইপিং", "ttsAvailable": "ভইচ আউটপুট সাজু", "ttsUnavailable": "কেৱল লিখিত", "rtlBadge": "RTL লেআউট" },
+  "errors": { "locationDenied": "লোকেশ্যন অনুমতি নাকচ কৰা হ'ল।", "gpsUnavailable": "GPS সংকেত নাই।", "poorGps": "GPS সঠিকতা কম ({meters} মি)।", "micDenied": "মাইক অনুমতি নাকচ হ'ল।", "speechUnsupported": "{language}-ৰ বাবে এই ব্ৰাউজাৰত ভইচ চিনাক্তকৰণ নাই।", "offline": "আপুনি অফলাইনত আছে।", "apiUnavailable": "মেপ সেৱা উপলব্ধ নহয়।", "routeFailed": "পথ পোৱা নগ'ল।", "tabHidden": "GPS আপডেট হৈছে...", "sessionExpired": "অনুগ্ৰহ কৰি আকৌ ছাইন ইন কৰক।", "retry": "আকৌ চেষ্টা কৰক" },
+  "units": { "m": "মি", "km": "কিমি", "min": "মিনিট", "hr": "ঘণ্টা" }
+}

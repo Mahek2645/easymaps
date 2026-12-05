@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: easymaps-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: easymaps
+      POSTGRES_USER: easymaps
+      POSTGRES_PASSWORD: easymaps_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - easymaps_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U easymaps -d easymaps"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: easymaps-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://easymaps:easymaps_dev_password@postgres:5432/easymaps
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production}
+      MAPS_PROVIDER: ${MAPS_PROVIDER:-osm}
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    ports:
+      - "8000:8000"
+
+volumes:
+  easymaps_pgdata:

@@ -1,0 +1,27 @@
+# Dependencies & virtual environments
+node_modules/
+frontend/node_modules/
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build outputs
+frontend/.next/
+frontend/out/
+.vercel/
+
+# Environment variables & secrets (never commit!)
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env.local
+frontend/.env*.local
+
+# Local SQLite databases & logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
