@@ -260,3 +260,24 @@ def test_assistant_math_and_navigation_tools(client: TestClient):
     assert nav_res.status_code == 200
     assert "Hospital" in nav_res.json()["reply"]
     assert len(nav_res.json()["actions"]) >= 1
+
+    conv_res = client.post(
+        "/api/v1/assistant/chat",
+        json={"message": "Convert 10 km to miles", "language_code": "en"},
+    )
+    assert conv_res.status_code == 200
+    assert "6.214" in conv_res.json()["reply"]
+
+    time_res = client.post(
+        "/api/v1/assistant/chat",
+        json={"message": "What is the time?", "language_code": "en"},
+    )
+    assert time_res.status_code == 200
+    assert "IST" in time_res.json()["reply"]
+
+    where_res = client.post(
+        "/api/v1/assistant/chat",
+        json={"message": "Where am I?", "language_code": "en", "user_lat": 19.0178, "user_lng": 72.8478},
+    )
+    assert where_res.status_code == 200
+    assert "Dadar" in where_res.json()["reply"]
