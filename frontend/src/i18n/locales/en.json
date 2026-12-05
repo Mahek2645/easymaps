@@ -108,7 +108,9 @@
     "modes": {
       "driving": "Driving",
       "walking": "Walking",
-      "cycling": "Cycling"
+      "cycling": "Cycling",
+      "bus": "Bus",
+      "train": "Train"
     },
     "distance": "Distance",
     "eta": "Estimated time",

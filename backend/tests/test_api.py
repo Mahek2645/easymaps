@@ -213,6 +213,20 @@ def test_places_and_routes_validation_and_errors(client: TestClient):
     assert route.json()["routes"][0]["distance_meters"] == 4250.0
     assert len(route.json()["routes"][0]["steps"]) == 1
 
+    for mode in ("bus", "train"):
+        transit = client.post(
+            "/api/v1/routes/calculate",
+            json={
+                "origin_lat": 19.0178,
+                "origin_lng": 72.8478,
+                "destination_lat": 18.9690,
+                "destination_lng": 72.8194,
+                "travel_mode": mode,
+            },
+        )
+        assert transit.status_code == 200
+        assert transit.json()["travel_mode"] == mode
+
 
 def test_analytics_records_real_events_only(client: TestClient):
     ev = client.post(

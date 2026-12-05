@@ -22,6 +22,8 @@ describe("EasyMaps i18n (All 22 Eighth Schedule Languages + English)", () => {
       expect(bundle.app.name.length).toBeGreaterThan(0);
       expect(bundle.landing.heroTitle.length).toBeGreaterThan(0);
       expect(translate(meta.code, "route.startNavigation")).not.toBe("route.startNavigation");
+      expect(translate(meta.code, "route.modes.bus")).not.toBe("route.modes.bus");
+      expect(translate(meta.code, "route.modes.train")).not.toBe("route.modes.train");
     }
   });
 

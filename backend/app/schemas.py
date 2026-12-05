@@ -99,7 +99,7 @@ class RouteRequest(BaseModel):
     origin_lng: float = Field(ge=-180, le=180)
     destination_lat: float = Field(ge=-90, le=90)
     destination_lng: float = Field(ge=-180, le=180)
-    travel_mode: Literal["driving", "walking", "cycling"] = "driving"
+    travel_mode: Literal["driving", "walking", "bus", "train", "cycling"] = "driving"
     alternatives: bool = True
     language: str = "en"
 
@@ -188,7 +188,7 @@ class NavigationSessionCreate(BaseModel):
     destination_name: str = Field(min_length=1, max_length=255)
     destination_lat: float = Field(ge=-90, le=90)
     destination_lng: float = Field(ge=-180, le=180)
-    travel_mode: Literal["driving", "walking", "cycling"] = "driving"
+    travel_mode: Literal["driving", "walking", "bus", "train", "cycling"] = "driving"
     distance_meters: float = Field(ge=0)
     duration_seconds: float = Field(ge=0)
 

@@ -1,6 +1,6 @@
 import { LanguageCode } from "@/i18n";
 
-export type TravelMode = "driving" | "walking" | "cycling";
+export type TravelMode = "driving" | "walking" | "bus" | "train" | "cycling";
 export type TextSize = "normal" | "large" | "xl";
 export type ThemeMode = "light" | "dark";
 

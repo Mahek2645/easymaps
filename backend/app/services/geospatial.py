@@ -17,14 +17,14 @@ OVERPASS_MIRRORS = [
 ]
 
 NOMINATIM_CATEGORY_QUERIES = {
-    "hospital": "hospital",
-    "railway": "railway station",
-    "bus": "bus stop",
-    "airport": "airport",
-    "restaurant": "restaurant",
-    "atm": "atm",
-    "petrol": "fuel",
-    "pharmacy": "pharmacy",
+    "hospital": ["hospital", "clinic"],
+    "railway": ["railway station", "station"],
+    "bus": ["bus stand", "bus stop"],
+    "airport": ["airport"],
+    "restaurant": ["restaurant", "hotel"],
+    "atm": ["atm", "bank"],
+    "petrol": ["petrol pump", "fuel"],
+    "pharmacy": ["pharmacy", "medical"],
 }
 
 _nearby_cache: dict[tuple, tuple[float, list[PlaceResult]]] = {}
@@ -259,29 +259,57 @@ class OsmGeospatialProvider:
         limit: int,
         last_exc: Optional[Exception],
     ) -> list[PlaceResult]:
-        term = NOMINATIM_CATEGORY_QUERIES.get(category, category)
-        deg_lat = max(0.05, radius_m / 111_000.0)
-        deg_lng = max(0.05, radius_m / (111_000.0 * max(0.2, math.cos(math.radians(lat)))))
-        params = {
-            "q": term,
-            "format": "jsonv2",
-            "addressdetails": 1,
-            "countrycodes": "in",
-            "viewbox": f"{lng - deg_lng},{lat + deg_lat},{lng + deg_lng},{lat - deg_lat}",
-            "bounded": 0 if category == "airport" else 1,
-            "limit": limit,
-        }
+        terms = NOMINATIM_CATEGORY_QUERIES.get(category, [category])
+        max_km = 200_000.0 if category == "airport" else 80_000.0
+
+        async def _query_nom(client: httpx.AsyncClient, q: str, r_m: int, bounded: bool) -> list[dict]:
+            deg_lat = max(0.05, r_m / 111_000.0)
+            deg_lng = max(0.05, r_m / (111_000.0 * max(0.2, math.cos(math.radians(lat)))))
+            params = {
+                "q": q,
+                "format": "jsonv2",
+                "addressdetails": 1,
+                "countrycodes": "in",
+                "viewbox": f"{lng - deg_lng},{lat + deg_lat},{lng + deg_lng},{lat - deg_lat}",
+                "bounded": 1 if bounded else 0,
+                "limit": limit,
+            }
+            resp = await client.get("https://nominatim.openstreetmap.org/search", params=params)
+            resp.raise_for_status()
+            return resp.json()
+
+        collected: list[dict] = []
+        seen_ids: set[str] = set()
+
         try:
-            async with httpx.AsyncClient(timeout=8.0, headers=self.headers) as client:
-                resp = await client.get("https://nominatim.openstreetmap.org/search", params=params)
-                resp.raise_for_status()
-                items = resp.json()
-                # If bounded search is sparse for ATMs, widen once to include nearby banks/ATMs
-                if len(items) == 0 and category == "atm":
-                    params["q"] = "bank"
-                    resp2 = await client.get("https://nominatim.openstreetmap.org/search", params=params)
-                    resp2.raise_for_status()
-                    items = resp2.json()
+            async with httpx.AsyncClient(timeout=9.0, headers=self.headers) as client:
+                # Step 1: Primary term in requested radius
+                first_items = await _query_nom(client, terms[0], radius_m, category != "airport")
+                for it in first_items:
+                    pid = f"{it.get('osm_type','')}:{it.get('osm_id','')}"
+                    if pid not in seen_ids:
+                        seen_ids.add(pid)
+                        collected.append(it)
+
+                # Step 2: If sparse (< 4), try wider 25km radius and/or Indian synonym
+                if len(collected) < 4:
+                    wider_r = max(radius_m, 25000)
+                    alt_term = terms[1] if len(terms) > 1 else terms[0]
+                    alt_items = await _query_nom(client, alt_term, wider_r, True)
+                    for it in alt_items:
+                        pid = f"{it.get('osm_type','')}:{it.get('osm_id','')}"
+                        if pid not in seen_ids:
+                            seen_ids.add(pid)
+                            collected.append(it)
+
+                # Step 3: If still empty (e.g., remote town/highway), run biased unbounded search
+                if len(collected) == 0:
+                    unbounded_items = await _query_nom(client, terms[0], max(radius_m, 35000), False)
+                    for it in unbounded_items:
+                        pid = f"{it.get('osm_type','')}:{it.get('osm_id','')}"
+                        if pid not in seen_ids:
+                            seen_ids.add(pid)
+                            collected.append(it)
         except (httpx.HTTPError, ValueError) as exc:
             logger.error("Both Overpass (%s) and Nominatim fallback (%s) failed", last_exc, exc)
             raise GeospatialProviderError(
@@ -289,11 +317,13 @@ class OsmGeospatialProvider:
             ) from exc
 
         results: list[PlaceResult] = []
-        for item in items:
+        for item in collected:
             p_lat = float(item["lat"])
             p_lng = float(item["lon"])
             dist = haversine_meters(lat, lng, p_lat, p_lng)
-            display = item.get("display_name", term)
+            if dist > max_km:
+                continue
+            display = item.get("display_name", terms[0])
             short_name = item.get("name") or display.split(",")[0].strip()
             results.append(
                 PlaceResult(
@@ -318,7 +348,17 @@ class OsmGeospatialProvider:
         travel_mode: str = "driving",
         alternatives: bool = True,
     ) -> list[RouteOption]:
-        profile_map = {"driving": "driving", "walking": "foot", "cycling": "bicycle"}
+        if travel_mode == "train":
+            return await self._calculate_train_routes(
+                origin_lat, origin_lng, destination_lat, destination_lng
+            )
+
+        profile_map = {
+            "driving": "driving",
+            "bus": "driving",
+            "walking": "foot",
+            "cycling": "bicycle",
+        }
         profile = profile_map.get(travel_mode, "driving")
         coords = f"{origin_lng},{origin_lat};{destination_lng},{destination_lat}"
         url = f"https://router.project-osrm.org/route/v1/{profile}/{coords}"
@@ -365,17 +405,110 @@ class OsmGeospatialProvider:
                             street_name=step.get("name") or "",
                         )
                     )
+            dist_m = float(route.get("distance", 0.0))
+            dur_s = float(route.get("duration", 0.0))
+            base_summary = ", ".join(summary_names) or f"Route {idx + 1}"
+            if travel_mode == "bus":
+                # Account for urban/intercity bus stops and boarding dwell time over road route
+                dur_s = round(dur_s * 1.35 + 180.0, 1)
+                base_summary = f"Bus route via {base_summary}"
             options.append(
                 RouteOption(
                     index=idx,
-                    summary=", ".join(summary_names) or f"Route {idx + 1}",
-                    distance_meters=float(route.get("distance", 0.0)),
-                    duration_seconds=float(route.get("duration", 0.0)),
+                    summary=base_summary,
+                    distance_meters=dist_m,
+                    duration_seconds=dur_s,
                     geometry=geom_coords,
                     steps=steps,
                 )
             )
         return options
+
+    async def _calculate_train_routes(
+        self,
+        origin_lat: float,
+        origin_lng: float,
+        destination_lat: float,
+        destination_lng: float,
+    ) -> list[RouteOption]:
+        origin_stations, dest_stations = await asyncio.gather(
+            self.nearby_places(origin_lat, origin_lng, "railway", radius_m=20000, limit=3),
+            self.nearby_places(destination_lat, destination_lng, "railway", radius_m=20000, limit=3),
+            return_exceptions=True,
+        )
+
+        o_list = origin_stations if isinstance(origin_stations, list) else []
+        d_list = dest_stations if isinstance(dest_stations, list) else []
+
+        if o_list and d_list and o_list[0].place_id != d_list[0].place_id:
+            o_st = o_list[0]
+            d_st = d_list[0]
+            leg1_dist = haversine_meters(origin_lat, origin_lng, o_st.latitude, o_st.longitude) * 1.2
+            rail_dist = haversine_meters(o_st.latitude, o_st.longitude, d_st.latitude, d_st.longitude) * 1.12
+            leg3_dist = haversine_meters(d_st.latitude, d_st.longitude, destination_lat, destination_lng) * 1.2
+            total_dist = round(leg1_dist + rail_dist + leg3_dist, 1)
+
+            leg1_dur = max(60.0, leg1_dist / 6.5)
+            rail_dur = max(180.0, rail_dist / 12.5 + 300.0)
+            leg3_dur = max(60.0, leg3_dist / 6.5)
+            total_dur = round(leg1_dur + rail_dur + leg3_dur, 1)
+
+            return [
+                RouteOption(
+                    index=0,
+                    summary=f"{o_st.name} → {d_st.name}",
+                    distance_meters=total_dist,
+                    duration_seconds=total_dur,
+                    geometry=[
+                        (origin_lng, origin_lat),
+                        (o_st.longitude, o_st.latitude),
+                        (d_st.longitude, d_st.latitude),
+                        (destination_lng, destination_lat),
+                    ],
+                    steps=[
+                        RouteStep(
+                            instruction=f"Head to {o_st.name}",
+                            distance_meters=round(leg1_dist, 1),
+                            duration_seconds=round(leg1_dur, 1),
+                            maneuver_type="depart",
+                            location=(origin_lng, origin_lat),
+                            street_name=o_st.name,
+                        ),
+                        RouteStep(
+                            instruction=f"Take train from {o_st.name} to {d_st.name}",
+                            distance_meters=round(rail_dist, 1),
+                            duration_seconds=round(rail_dur, 1),
+                            maneuver_type="continue",
+                            location=(o_st.longitude, o_st.latitude),
+                            street_name=f"{o_st.name} - {d_st.name}",
+                        ),
+                        RouteStep(
+                            instruction=f"Arrive at {d_st.name} and continue to destination",
+                            distance_meters=round(leg3_dist, 1),
+                            duration_seconds=round(leg3_dur, 1),
+                            maneuver_type="arrive",
+                            location=(d_st.longitude, d_st.latitude),
+                            street_name=d_st.name,
+                        ),
+                    ],
+                )
+            ]
+
+        # Fallback if same station or sparse rural area: use OSRM corridor with rail speed estimate
+        road_routes = await self.calculate_routes(
+            origin_lat, origin_lng, destination_lat, destination_lng, travel_mode="driving", alternatives=False
+        )
+        first = road_routes[0]
+        return [
+            RouteOption(
+                index=0,
+                summary=f"Rail corridor ({first.summary})",
+                distance_meters=first.distance_meters,
+                duration_seconds=round(first.distance_meters / 12.5 + 300.0, 1),
+                geometry=first.geometry,
+                steps=first.steps,
+            )
+        ]
 
 
 class GoogleGeospatialProvider:
@@ -531,14 +664,25 @@ class GoogleGeospatialProvider:
         travel_mode: str = "driving",
         alternatives: bool = True,
     ) -> list[RouteOption]:
-        mode_map = {"driving": "DRIVE", "walking": "WALK", "cycling": "BICYCLE"}
+        mode_map = {
+            "driving": "DRIVE",
+            "walking": "WALK",
+            "bus": "TRANSIT",
+            "train": "TRANSIT",
+            "cycling": "BICYCLE",
+        }
+        g_mode = mode_map.get(travel_mode, "DRIVE")
         body = {
             "origin": {"location": {"latLng": {"latitude": origin_lat, "longitude": origin_lng}}},
             "destination": {"location": {"latLng": {"latitude": destination_lat, "longitude": destination_lng}}},
-            "travelMode": mode_map.get(travel_mode, "DRIVE"),
-            "computeAlternativeRoutes": alternatives,
+            "travelMode": g_mode,
+            "computeAlternativeRoutes": alternatives if g_mode != "TRANSIT" else False,
             "polylineEncoding": "GEO_JSON_LINESTRING",
         }
+        if travel_mode == "bus":
+            body["transitPreferences"] = {"allowedTravelModes": ["BUS"]}
+        elif travel_mode == "train":
+            body["transitPreferences"] = {"allowedTravelModes": ["TRAIN", "RAIL", "SUBWAY"]}
         headers = {
             "X-Goog-Api-Key": self.api_key,
             "X-Goog-FieldMask": "routes.duration,routes.distanceMeters,routes.polyline.geoJsonLinestring,routes.legs.steps,routes.description",

@@ -14,15 +14,15 @@ const OVERPASS_TAGS: Record<string, string[]> = {
   pharmacy: ['["amenity"="pharmacy"]'],
 };
 
-const NOMINATIM_CATEGORY_TERMS: Record<string, string> = {
-  hospital: "hospital",
-  railway: "railway station",
-  bus: "bus stop",
-  airport: "airport",
-  restaurant: "restaurant",
-  atm: "atm",
-  petrol: "fuel",
-  pharmacy: "pharmacy",
+const NOMINATIM_CATEGORY_TERMS: Record<string, string[]> = {
+  hospital: ["hospital", "clinic"],
+  railway: ["railway station", "station"],
+  bus: ["bus stand", "bus stop"],
+  airport: ["airport"],
+  restaurant: ["restaurant", "hotel"],
+  atm: ["atm", "bank"],
+  petrol: ["petrol pump", "fuel"],
+  pharmacy: ["pharmacy", "medical"],
 };
 
 export function haversineMeters(lat1: number, lng1: number, lat2: number, lng2: number): number {
@@ -220,59 +220,82 @@ export async function nearbyOsmPlaces(
   })();
 
   const nominatimPromise = (async (): Promise<PlaceResult[]> => {
-    const term = NOMINATIM_CATEGORY_TERMS[category] || category;
-    const degLat = Math.max(0.05, effectiveRadius / 111_000);
-    const degLng = Math.max(
-      0.05,
-      effectiveRadius / (111_000 * Math.max(0.2, Math.cos((lat * Math.PI) / 180)))
-    );
-    const params = new URLSearchParams({
-      q: term,
-      format: "jsonv2",
-      addressdetails: "1",
-      countrycodes: "in",
-      viewbox: `${lng - degLng},${lat + degLat},${lng + degLng},${lat - degLat}`,
-      bounded: category === "airport" ? "0" : "1",
-      limit: String(limit),
-    });
-    const resp = await fetch(`https://nominatim.openstreetmap.org/search?${params.toString()}`, {
-      headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
-      cache: "no-store",
-    });
-    if (!resp.ok) return [];
-    let items = (await resp.json()) as Array<{
+    const terms = NOMINATIM_CATEGORY_TERMS[category] || [category];
+    const maxMeters = category === "airport" ? 200_000 : 80_000;
+
+    type NomItem = {
       osm_type?: string;
       osm_id?: number | string;
       lat: string;
       lon: string;
       name?: string;
       display_name?: string;
-    }>;
-    if (items.length === 0 && category === "atm") {
-      params.set("q", "bank");
-      const resp2 = await fetch(`https://nominatim.openstreetmap.org/search?${params.toString()}`, {
+    };
+
+    const queryNom = async (q: string, rM: number, bounded: boolean): Promise<NomItem[]> => {
+      const degLat = Math.max(0.05, rM / 111_000);
+      const degLng = Math.max(
+        0.05,
+        rM / (111_000 * Math.max(0.2, Math.cos((lat * Math.PI) / 180)))
+      );
+      const params = new URLSearchParams({
+        q,
+        format: "jsonv2",
+        addressdetails: "1",
+        countrycodes: "in",
+        viewbox: `${lng - degLng},${lat + degLat},${lng + degLng},${lat - degLat}`,
+        bounded: bounded ? "1" : "0",
+        limit: String(limit),
+      });
+      const resp = await fetch(`https://nominatim.openstreetmap.org/search?${params.toString()}`, {
         headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
         cache: "no-store",
       });
-      if (resp2.ok) {
-        items = await resp2.json();
+      if (!resp.ok) return [];
+      return (await resp.json()) as NomItem[];
+    };
+
+    const collected: NomItem[] = [];
+    const seen = new Set<string>();
+    const addItems = (items: NomItem[]) => {
+      for (const it of items) {
+        const pid = `${it.osm_type || ""}:${it.osm_id || ""}`;
+        if (!seen.has(pid)) {
+          seen.add(pid);
+          collected.push(it);
+        }
       }
+    };
+
+    addItems(await queryNom(terms[0], effectiveRadius, category !== "airport"));
+
+    if (collected.length < 4) {
+      const altTerm = terms[1] || terms[0];
+      addItems(await queryNom(altTerm, Math.max(effectiveRadius, 25000), true));
     }
-    return items.map((item) => {
-      const pLat = Number(item.lat);
-      const pLng = Number(item.lon);
-      const display = item.display_name || term;
-      return {
-        place_id: `osm:${item.osm_type || "n"}:${item.osm_id || ""}`,
-        name: item.name || display.split(",")[0].trim(),
-        display_name: display,
-        category,
-        latitude: pLat,
-        longitude: pLng,
-        distance_meters: Math.round(haversineMeters(lat, lng, pLat, pLng) * 10) / 10,
-        provider: "osm",
-      };
-    });
+
+    if (collected.length === 0) {
+      addItems(await queryNom(terms[0], Math.max(effectiveRadius, 35000), false));
+    }
+
+    return collected
+      .map((item) => {
+        const pLat = Number(item.lat);
+        const pLng = Number(item.lon);
+        const dist = haversineMeters(lat, lng, pLat, pLng);
+        const display = item.display_name || terms[0];
+        return {
+          place_id: `osm:${item.osm_type || "n"}:${item.osm_id || ""}`,
+          name: item.name || display.split(",")[0].trim(),
+          display_name: display,
+          category,
+          latitude: pLat,
+          longitude: pLng,
+          distance_meters: Math.round(dist * 10) / 10,
+          provider: "osm",
+        };
+      })
+      .filter((r) => (r.distance_meters ?? 0) <= maxMeters);
   })();
 
   const [overpassRes, nominatimRes] = await Promise.all([overpassPromise, nominatimPromise]);
@@ -289,8 +312,67 @@ export async function calculateOsmRoutes(params: {
   travel_mode: TravelMode;
   alternatives: boolean;
 }): Promise<RouteOption[]> {
+  if (params.travel_mode === "train") {
+    const [oStations, dStations] = await Promise.all([
+      nearbyOsmPlaces(params.origin_lat, params.origin_lng, "railway", 20000, 3).catch(() => []),
+      nearbyOsmPlaces(params.destination_lat, params.destination_lng, "railway", 20000, 3).catch(() => []),
+    ]);
+    if (oStations[0] && dStations[0] && oStations[0].place_id !== dStations[0].place_id) {
+      const oSt = oStations[0];
+      const dSt = dStations[0];
+      const leg1Dist = haversineMeters(params.origin_lat, params.origin_lng, oSt.latitude, oSt.longitude) * 1.2;
+      const railDist = haversineMeters(oSt.latitude, oSt.longitude, dSt.latitude, dSt.longitude) * 1.12;
+      const leg3Dist = haversineMeters(dSt.latitude, dSt.longitude, params.destination_lat, params.destination_lng) * 1.2;
+      const leg1Dur = Math.max(60, leg1Dist / 6.5);
+      const railDur = Math.max(180, railDist / 12.5 + 300);
+      const leg3Dur = Math.max(60, leg3Dist / 6.5);
+      return [
+        {
+          index: 0,
+          summary: `${oSt.name} → ${dSt.name}`,
+          distance_meters: Math.round((leg1Dist + railDist + leg3Dist) * 10) / 10,
+          duration_seconds: Math.round((leg1Dur + railDur + leg3Dur) * 10) / 10,
+          geometry: [
+            [params.origin_lng, params.origin_lat],
+            [oSt.longitude, oSt.latitude],
+            [dSt.longitude, dSt.latitude],
+            [params.destination_lng, params.destination_lat],
+          ],
+          steps: [
+            {
+              instruction: `Head to ${oSt.name}`,
+              distance_meters: Math.round(leg1Dist),
+              duration_seconds: Math.round(leg1Dur),
+              maneuver_type: "depart",
+              location: [params.origin_lng, params.origin_lat],
+              street_name: oSt.name,
+            },
+            {
+              instruction: `Take train from ${oSt.name} to ${dSt.name}`,
+              distance_meters: Math.round(railDist),
+              duration_seconds: Math.round(railDur),
+              maneuver_type: "continue",
+              location: [oSt.longitude, oSt.latitude],
+              street_name: `${oSt.name} - ${dSt.name}`,
+            },
+            {
+              instruction: `Arrive at ${dSt.name} and continue to destination`,
+              distance_meters: Math.round(leg3Dist),
+              duration_seconds: Math.round(leg3Dur),
+              maneuver_type: "arrive",
+              location: [dSt.longitude, dSt.latitude],
+              street_name: dSt.name,
+            },
+          ],
+        },
+      ];
+    }
+  }
+
   const profileMap: Record<TravelMode, string> = {
     driving: "driving",
+    bus: "driving",
+    train: "driving",
     walking: "foot",
     cycling: "bicycle",
   };
@@ -356,11 +438,21 @@ export async function calculateOsmRoutes(params: {
         });
       }
     }
+    const dist = Number(route.distance || 0);
+    let dur = Number(route.duration || 0);
+    let summary = summaries.join(", ") || `Route ${idx + 1}`;
+    if (params.travel_mode === "bus") {
+      dur = Math.round(dur * 1.35 + 180);
+      summary = `Bus route via ${summary}`;
+    } else if (params.travel_mode === "train") {
+      dur = Math.round(dist / 12.5 + 300);
+      summary = `Rail corridor (${summary})`;
+    }
     return {
       index: idx,
-      summary: summaries.join(", ") || `Route ${idx + 1}`,
-      distance_meters: Number(route.distance || 0),
-      duration_seconds: Number(route.duration || 0),
+      summary,
+      distance_meters: dist,
+      duration_seconds: dur,
       geometry: route.geometry.coordinates.map((c) => [Number(c[0]), Number(c[1])]),
       steps,
     };

@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import maplibregl from "maplibre-gl";
 import {
   AlertTriangle,
-  Bike,
   Bookmark,
   BookmarkCheck,
   Car,
@@ -512,7 +511,13 @@ function NavigateWorkspaceInner() {
         );
         setRemainingMeters(distToDest);
         const avgSpeed =
-          travelMode === "walking" ? 1.35 : travelMode === "cycling" ? 4.2 : 8.5;
+          travelMode === "walking"
+            ? 1.35
+            : travelMode === "bus"
+            ? 6.0
+            : travelMode === "train"
+            ? 12.5
+            : 8.5;
         setRemainingSeconds(distToDest / avgSpeed);
 
         if (distToDest < 35) {
@@ -1131,12 +1136,13 @@ function NavigateWorkspaceInner() {
                 </div>
 
                 {/* Travel Modes */}
-                <div className="grid grid-cols-3 gap-1.5">
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                   {(
                     [
                       { id: "driving", icon: Car },
                       { id: "walking", icon: Footprints },
-                      { id: "cycling", icon: Bike },
+                      { id: "bus", icon: Bus },
+                      { id: "train", icon: Train },
                     ] as const
                   ).map((m) => {
                     const Icon = m.icon;
